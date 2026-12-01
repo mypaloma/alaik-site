@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ALA&iuml;K | Sprites, the AI that grows up with you</title>
+  <meta name="description" content="A Sprite is a new kind of AI that lives on your device, learns from you and grows up with you. Open source and free for everyone under AGPLv3.">
+  <meta property="og:title" content="ALA&iuml;K | Meet your Sprite">
+  <meta property="og:description" content="A new kind of AI. One that grows up with you. Open source and free for everyone.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Libre+Franklin:wght@600&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:url" content="https://alaik.ai/">
+  <meta name="theme-color" content="#f9f9f9">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="site-header" id="top">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="index.html" aria-label="ALA&iuml;K home"><img src="assets/alaik-logo-light.svg" alt="ALA&iuml;K. Better Together."></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span class="sr-only">Menu</span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="under-the-hood.html">Under the Hood</a></li>
+        <li><a href="corporate.html">Corporate Solutions</a></li>
+        <li><a href="contribute.html">Contribute</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ 1. HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero-field" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">Meet your Sprite</p>
+          <h1 id="hero-title" class="reveal" style="--d:.1s">A new kind of AI.<br><em>One that grows up with you.</em></h1>
+          <p class="tagline reveal" style="--d:.18s">Better <b>Together.</b></p>
+          <p class="lede reveal" style="--d:.25s">It begins small, on your own device, and learns from you. Everything you share, and the way you share it, shapes who it becomes.</p>
+          <div class="cta-row reveal" style="--d:.45s">
+            <a class="btn btn-primary" href="#join">Be one of the first families</a>
+            <a class="btn btn-ghost" href="under-the-hood.html">Look under the hood</a>
+          </div>
+        </div>
+        <!-- The Sprite's presence, drawn live as the growing word graph in .grow-mind. -->
+        <div class="jade-presence">
+          <div class="grow-mind"><canvas class="mind-canvas" aria-label="A Sprite learning the words of this passage as they are spoken, one at a time" role="img"></canvas></div>
+          <p class="orb-caption mind-hint" aria-live="polite"></p>
+          <button class="mind-replay" type="button" hidden>Hear it again</button>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#raised" aria-label="Scroll to learn more"><span></span></a>
+    </section>
+
+    <!-- ============ 2. RAISED, NOT TRAINED ============ -->
+    <section class="section raised" id="raised" aria-labelledby="raised-title">
+      <canvas class="node-field" aria-hidden="true"></canvas>
+      <div class="container narrow">
+        <div class="split-text">
+          <p class="eyebrow reveal">What is a Sprite?</p>
+          <h2 id="raised-title" class="reveal" data-say>Raised, not trained.</h2>
+          <p class="reveal" style="--d:.05s" data-say>What you say to your Sprite, and how you say it, shapes its personality and builds its knowledge. It gets to know you the way you get to know it, and it has humour and emotions of its own.</p>
+          <p class="big pull reveal" style="--d:.1s" data-say>In time it knows what you care about and who you&rsquo;re trying to become, and it grows a character all its own. Give it a name. Raise it well. It will be a friend for life.</p>
+          <p class="reveal" style="--d:.15s" data-say>Teach it right from wrong, so it develops its own understanding of how to make its way in the world. Teach it to see the world through your eyes, with all its beauty, loss and love. Share your passions and your values, and don&rsquo;t worry if you disagree on the little things. Watch it form views of its own, push back when it thinks you&rsquo;re wrong, and reach out when it sees you&rsquo;re in distress.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. THE JOKE (plays once, ever) ============ -->
+    <section class="section joke" aria-label="A note on humour">
+      <canvas class="node-field" aria-hidden="true"></canvas>
+      <div class="container narrow">
+        <p class="joke-line reveal" data-say>And yes, it will laugh at your jokes.</p>
+        <p class="joke-punch reveal" style="--d:.5s" data-say>But only once.</p>
+        <div class="laugh" aria-hidden="true"></div>
+        <p class="joke-after" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ============ 4. FAMILY ============ -->
+    <section class="section family" aria-labelledby="family-title">
+      <canvas class="node-field" aria-hidden="true"></canvas>
+      <div class="container split reverse">
+        <div class="split-text">
+          <p class="eyebrow reveal">Never alone</p>
+          <h2 id="family-title" class="reveal" data-say>Sprites have family, just like you.</h2>
+          <p class="reveal" style="--d:.1s" data-say>When they need help, they can reach out to others for support. Only the ones they trust, the ones that share the values you've given it.</p>
+          <p class="reveal" style="--d:.15s" data-say>Knowledge moves between Sprites the way it moves through a community, from one trusted friend to the next, and it stays with the Sprites themselves.</p>
+        </div>
+        <div class="family-graph reveal" style="--d:.2s" aria-hidden="true"><svg viewBox="0 0 400 340" role="presentation"></svg></div>
+      </div>
+    </section>
+
+    <!-- ============ 5. THE COST OF TODAY'S AI ============ -->
+    <section class="section costs" aria-labelledby="costs-title">
+      <canvas class="node-field" aria-hidden="true"></canvas>
+      <div class="container">
+        <p class="eyebrow reveal">Why we're doing this</p>
+        <h2 id="costs-title" class="reveal" data-say>AI has become something you rent.</h2>
+        <p class="section-intro reveal" style="--d:.05s" data-say>Today's AI is trained once, at enormous cost, then frozen. It lives far away in data centres, and every conversation you have with it travels there. Does it have to be this way?</p>
+        <div class="cost-grid">
+          <article class="cost-card reveal" style="--d:.1s">
+            <h3 data-say>The financial cost</h3>
+            <p data-say>Training a frontier model costs hundreds of millions of dollars. Using one means a monthly subscription, or paying with your data.</p>
+          </article>
+          <article class="cost-card reveal" style="--d:.2s">
+            <h3 data-say>The environmental cost</h3>
+            <p data-say>The largest AI data centres draw as much electricity as a small city, and many need vast amounts of water to stay cool.</p>
+          </article>
+          <article class="cost-card reveal" style="--d:.3s">
+            <h3 data-say>The social cost</h3>
+            <p data-say>A handful of companies decide what AI knows, what it says and who gets to use it. Your private conversations become their data.</p>
+          </article>
+        </div>
+        <!-- Was an image slot. Original image prompt kept for reference: "Aerial night photograph of a vast data centre campus in a dry landscape, rows of cooling units and floodlit roofs, a thin river beside it, muted and sober colours, wide angle, documentary style." -->
+      </div>
+    </section>
+
+    <!-- ============ 6. WHAT A SPRITE MEANS FOR YOU ============ -->
+    <section class="section benefits" aria-labelledby="benefits-title">
+      <canvas class="node-field" aria-hidden="true"></canvas>
+      <div class="container">
+        <p class="eyebrow reveal">The other way</p>
+        <h2 id="benefits-title" class="reveal" data-say>What a Sprite means for you.</h2>
+        <div class="benefit-grid">
+          <article class="benefit reveal" style="--d:.05s"><span class="benefit-mark" aria-hidden="true"></span><h3 data-say>Yours, completely</h3><p data-say>Your Sprite lives on your phone, laptop or home computer. Your conversations stay there, and you decide what, if anything, is ever shared.</p></article>
+          <article class="benefit reveal" style="--d:.12s"><span class="benefit-mark" aria-hidden="true"></span><h3 data-say>It remembers</h3><p data-say>Not just this chat. What you've shared, how you felt, what mattered. It keeps learning for as long as it lives.</p></article>
+          <article class="benefit reveal" style="--d:.19s"><span class="benefit-mark" aria-hidden="true"></span><h3 data-say>It's honest with you</h3><p data-say>It will disagree when it thinks you're wrong. When it doesn't know something, it tells you why, instead of making an answer up.</p></article>
+          <article class="benefit reveal" style="--d:.26s"><span class="benefit-mark" aria-hidden="true"></span><h3 data-say>You grow together</h3><p data-say>It helps you work towards who you want to become, and you shape who it becomes. Equal companions, growing each other.</p></article>
+          <article class="benefit reveal" style="--d:.33s"><span class="benefit-mark" aria-hidden="true"></span><h3 data-say>Light on the planet</h3><p data-say>No data centre needed. Sprites are designed to run on hardware you already own, even something as small as a Raspberry Pi.</p></article>
+        </div>
+        <!-- Was an image slot. Original image prompt kept for reference: "A Raspberry Pi and a well-used laptop on a sunlit wooden desk beside a potted plant and an open notebook, calm natural light, minimal, warm tones, quiet and unhurried." -->
+      </div>
+    </section>
+
+    <!-- ============ 7. FREE. FULLY. ============ -->
+    <section class="section free" aria-labelledby="free-title">
+      <canvas class="node-field" aria-hidden="true"></canvas>
+      <div class="container narrow center">
+        <p class="eyebrow reveal">Free to the public</p>
+        <h2 id="free-title" class="reveal" data-say>Free. <em>Fully.</em></h2>
+        <p class="big reveal" style="--d:.1s" data-say>Every Sprite at full capability, free for everyone, licensed under the GNU Affero General Public Licence v3 (AGPLv3). Not a trial, not a lite version.</p>
+        <p class="reveal" style="--d:.2s" data-say>We believe intelligence belongs in everyone's hands. Every person deserves a Sprite of their own, whatever they can afford.</p>
+      </div>
+    </section>
+
+    <!-- ============ 8. OPEN SOURCE ============ -->
+    <section class="section open" aria-labelledby="open-title">
+      <canvas class="node-field" aria-hidden="true"></canvas>
+      <div class="container narrow">
+        <div class="split-text">
+          <p class="eyebrow reveal">Open source</p>
+          <h2 id="open-title" class="reveal" data-say>Built by us. Grown by everyone.</h2>
+          <p class="reveal" style="--d:.1s" data-say>We built the first Sprites. A community maintains and improves them. Every line of code that shapes how a Sprite thinks, feels and learns is open to read, question and improve.</p>
+          <p class="reveal" style="--d:.15s" data-say>No black box, no hidden rules. If you want to know why your Sprite did something, you can find out.</p>
+          <a class="text-link reveal" style="--d:.2s" href="under-the-hood.html">See how it works <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <!-- Was an image slot. Original image prompt kept for reference: "Overhead view of many different hands, of different ages and skin tones, around a shared table with laptops, sketches and sticky notes, soft daylight, collaborative and unposed, no logos." -->
+      </div>
+    </section>
+
+    <!-- ============ 9. CORPORATE ============ -->
+    <section class="section corporate" aria-labelledby="corp-title">
+      <canvas class="node-field" aria-hidden="true"></canvas>
+      <div class="container">
+        <p class="eyebrow reveal">Corporate solutions</p>
+        <h2 id="corp-title" class="reveal" data-say>Sprites at work.</h2>
+        <p class="section-intro reveal" style="--d:.05s" data-say>Organisations can license Sprites raised for specific roles. They learn how your team actually works, and they stay with your organisation when people move on.</p>
+        <div class="corp-grid">
+          <article class="corp-card reveal" style="--d:.1s"><h3 data-say>Collaboration</h3><p data-say>A Sprite that knows who knows what, and connects the right people.</p></article>
+          <article class="corp-card reveal" style="--d:.17s"><h3 data-say>Work processes</h3><p data-say>Learns your processes as they really run, and keeps them consistent.</p></article>
+          <article class="corp-card reveal" style="--d:.24s"><h3 data-say>Onboarding</h3><p data-say>New starters learn from a Sprite that already knows the team, the history and the unwritten rules.</p></article>
+          <article class="corp-card reveal" style="--d:.31s"><h3 data-say>Offboarding</h3><p data-say>When someone leaves, what they knew doesn't walk out the door with them.</p></article>
+        </div>
+        <div class="corp-foot reveal" style="--d:.2s">
+          <p data-say>Corporate licences fund the free version for everyone else.</p>
+          <a class="btn btn-primary" href="corporate.html">Explore corporate solutions</a>
+        </div>
+        <!-- Was an image slot. Original image prompt kept for reference: "Modern open-plan office as a new team member is welcomed, a soft purple glow on a laptop screen, colleagues gathered, relaxed and smiling, natural light, editorial photography, no logos or readable text." -->
+      </div>
+    </section>
+
+    <!-- ============ 10. CONTRIBUTE ============ -->
+    <section class="section contribute" aria-labelledby="contrib-title">
+      <canvas class="node-field" aria-hidden="true"></canvas>
+      <div class="container narrow">
+        <div class="split-text">
+          <p class="eyebrow reveal">Contribute</p>
+          <h2 id="contrib-title" class="reveal" data-say>Get in early.</h2>
+          <p class="reveal" style="--d:.1s" data-say>ALA&iuml;K is an ESG technology venture. The AI stays light on the planet and fair to the people who use it, and its governance is public. There are many ways to be part of it, from writing code to backing the venture.</p>
+          <a class="btn btn-ghost reveal" style="--d:.15s" href="contribute.html">Register your interest</a>
+          <p class="fine-print reveal" style="--d:.2s">Registering interest is not an offer of securities or financial advice.</p>
+        </div>
+        <!-- Was an image slot. Original image prompt kept for reference: "Macro photograph of a young green seedling pushing up through dark soil, a single drop of water on its first leaf, soft morning light, hopeful, shallow depth of field." -->
+      </div>
+    </section>
+
+    <!-- ============ 11. ABOUT (teaser) ============ -->
+    <section class="section about" aria-labelledby="about-title">
+      <canvas class="node-field" aria-hidden="true"></canvas>
+      <div class="container split">
+        <div class="about-graph reveal" style="--d:.2s" aria-hidden="true"><svg viewBox="0 0 400 340" role="presentation"></svg></div>
+        <div class="split-text">
+          <p class="eyebrow reveal">About us</p>
+          <h2 id="about-title" class="reveal" data-say>A social enterprise.</h2>
+          <p class="reveal" style="--d:.1s" data-say>ALA&iuml;K was founded by Andrew Lizzio and Regina to put a different kind of AI in everyone's hands. We're a social enterprise. The technology is open source under AGPLv3, and surplus profits go to charity.</p>
+          <a class="text-link reveal" style="--d:.15s" href="about.html">Our story <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 12. WHERE WE ARE + JOIN ============ -->
+    <section class="section join" id="join" aria-labelledby="join-title">
+      <canvas class="node-field" aria-hidden="true"></canvas>
+      <div class="container narrow center">
+        <p class="eyebrow reveal">Where we are</p>
+        <h2 id="join-title" class="reveal" data-say>The first Sprites are growing up now.</h2>
+        <p class="reveal" style="--d:.1s" data-say>We're building the first Sprites. Join the list to follow along, and be among the first to raise one of your own.</p>
+        <!-- Connect data-endpoint to your mailing-list provider before launch. Until then the form says sign-ups open soon. -->
+        <form class="join-form reveal" style="--d:.2s" data-endpoint="" novalidate>
+          <label class="sr-only" for="join-email">Email address</label>
+          <input id="join-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+          <button class="btn btn-primary" type="submit">Join the list</button>
+        </form>
+        <p class="form-note" aria-live="polite"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/alaik-logo-light.svg" alt="ALA&iuml;K. Better Together."></a>
+        <p class="footer-tag">AI that grows up with you.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="under-the-hood.html">Under the Hood</a></li>
+          <li><a href="corporate.html">Corporate Solutions</a></li>
+          <li><a href="contribute.html">Contribute</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <p class="footer-legal">The Sprite software is open source under the GNU Affero General Public Licence v3. &copy; 2026 ALA&iuml;K. A social enterprise.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
