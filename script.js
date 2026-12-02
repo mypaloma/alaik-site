@@ -328,6 +328,7 @@
     ];
     var aEdges = [[0, 1], [0, 2], [0, 3], [1, 3], [1, 4], [1, 5], [0, 8], [0, 7], [1, 6], [3, 4], [7, 2], [5, 6]];
     var agE = document.createElementNS(ANS, "g"), agP = document.createElementNS(ANS, "g"), agN = document.createElementNS(ANS, "g");
+    var FOUNDER_R = 26;   /* founder spheres are much bigger than the 7.5 satellites so the hover photos read as faces */
     var agDefs = document.createElementNS(ANS, "defs");
     [["ag-sphere", "#e9c6e6", "#8e2b8a", "#3d0b3b"], ["ag-sphere-lit", "#fff3c4", "#d9b320", "#7a6100"]].forEach(function (g) {
       var rg = document.createElementNS(ANS, "radialGradient"); rg.setAttribute("id", g[0]); rg.setAttribute("cx", ".5"); rg.setAttribute("cy", ".5"); rg.setAttribute("r", ".5"); rg.setAttribute("fx", ".33"); rg.setAttribute("fy", ".3");
@@ -346,7 +347,7 @@
     var aCircles = aNodes.map(function (n) {
       var c = document.createElementNS(ANS, "g"); c.setAttribute("class", "node" + (n.founder ? " you" : ""));
       ["sphere", "glint"].forEach(function (k) {
-        var e = document.createElementNS(ANS, "circle"); e.setAttribute("cx", n.x); e.setAttribute("cy", n.y); e.setAttribute("r", n.founder ? 11 : 7.5);
+        var e = document.createElementNS(ANS, "circle"); e.setAttribute("cx", n.x); e.setAttribute("cy", n.y); e.setAttribute("r", n.founder ? FOUNDER_R : 7.5);
         e.setAttribute("class", k); e.setAttribute("fill", k === "sphere" ? "url(#ag-sphere)" : "url(#ag-sphere-lit)"); c.appendChild(e);
       });
       if (n.founder) {
@@ -354,16 +355,20 @@
            to the founders section of the about page */
         var slug = n.founder.toLowerCase();
         var clip = document.createElementNS(ANS, "clipPath"); clip.setAttribute("id", "ag-clip-" + slug);
-        var cc = document.createElementNS(ANS, "circle"); cc.setAttribute("cx", n.x); cc.setAttribute("cy", n.y); cc.setAttribute("r", 11); clip.appendChild(cc); agDefs.appendChild(clip);
+        var cc = document.createElementNS(ANS, "circle"); cc.setAttribute("cx", n.x); cc.setAttribute("cy", n.y); cc.setAttribute("r", FOUNDER_R); clip.appendChild(cc); agDefs.appendChild(clip);
         var link = document.createElementNS(ANS, "a"); link.setAttribute("href", "about.html#" + slug); link.setAttribute("aria-label", n.founder + " - read about the founders"); link.setAttribute("class", "founder-link"); link.setAttribute("data-founder", slug);
-        var halo = document.createElementNS(ANS, "circle"); halo.setAttribute("cx", n.x); halo.setAttribute("cy", n.y); halo.setAttribute("r", 22); halo.setAttribute("class", "halo"); link.appendChild(halo);
+        var halo = document.createElementNS(ANS, "circle"); halo.setAttribute("cx", n.x); halo.setAttribute("cy", n.y); halo.setAttribute("r", FOUNDER_R * 2); halo.setAttribute("class", "halo"); link.appendChild(halo);
         link.appendChild(c);
+        /* the photo lives in its own group so the bloom animation scales photo and clip
+           together: it grows out of the sphere centre and collapses back into it */
+        var photo = document.createElementNS(ANS, "g"); photo.setAttribute("class", "photo");
         var img = document.createElementNS(ANS, "image"); img.setAttribute("href", "assets/founder-" + slug + ".jpg");
-        img.setAttribute("x", n.x - 11); img.setAttribute("y", n.y - 11); img.setAttribute("width", 22); img.setAttribute("height", 22);
-        img.setAttribute("preserveAspectRatio", "xMidYMid slice"); img.setAttribute("clip-path", "url(#ag-clip-" + slug + ")"); img.setAttribute("class", "photo");
-        link.appendChild(img);
+        img.setAttribute("x", n.x - FOUNDER_R); img.setAttribute("y", n.y - FOUNDER_R); img.setAttribute("width", FOUNDER_R * 2); img.setAttribute("height", FOUNDER_R * 2);
+        img.setAttribute("preserveAspectRatio", "xMidYMid slice"); img.setAttribute("clip-path", "url(#ag-clip-" + slug + ")");
+        photo.appendChild(img);
+        link.appendChild(photo);
         /* the name label lives inside the link, so hovering the name plays the same hover animation as the node */
-        var t = document.createElementNS(ANS, "text"); t.setAttribute("x", n.x); t.setAttribute("y", n.y + 40); t.setAttribute("text-anchor", "middle"); t.setAttribute("class", "label"); t.setAttribute("data-founder", slug);
+        var t = document.createElementNS(ANS, "text"); t.setAttribute("x", n.x); t.setAttribute("y", n.y + FOUNDER_R + 18); t.setAttribute("text-anchor", "middle"); t.setAttribute("class", "label"); t.setAttribute("data-founder", slug);
         t.textContent = n.founder; link.appendChild(t);
         agN.appendChild(link);
       } else { agN.appendChild(c); }
