@@ -355,18 +355,33 @@
         var slug = n.founder.toLowerCase();
         var clip = document.createElementNS(ANS, "clipPath"); clip.setAttribute("id", "ag-clip-" + slug);
         var cc = document.createElementNS(ANS, "circle"); cc.setAttribute("cx", n.x); cc.setAttribute("cy", n.y); cc.setAttribute("r", 11); clip.appendChild(cc); agDefs.appendChild(clip);
-        var link = document.createElementNS(ANS, "a"); link.setAttribute("href", "about.html#" + slug); link.setAttribute("aria-label", n.founder + " - read about the founders"); link.setAttribute("class", "founder-link");
+        var link = document.createElementNS(ANS, "a"); link.setAttribute("href", "about.html#" + slug); link.setAttribute("aria-label", n.founder + " - read about the founders"); link.setAttribute("class", "founder-link"); link.setAttribute("data-founder", slug);
         var halo = document.createElementNS(ANS, "circle"); halo.setAttribute("cx", n.x); halo.setAttribute("cy", n.y); halo.setAttribute("r", 22); halo.setAttribute("class", "halo"); link.appendChild(halo);
         link.appendChild(c);
         var img = document.createElementNS(ANS, "image"); img.setAttribute("href", "assets/founder-" + slug + ".jpg");
         img.setAttribute("x", n.x - 11); img.setAttribute("y", n.y - 11); img.setAttribute("width", 22); img.setAttribute("height", 22);
         img.setAttribute("preserveAspectRatio", "xMidYMid slice"); img.setAttribute("clip-path", "url(#ag-clip-" + slug + ")"); img.setAttribute("class", "photo");
         link.appendChild(img);
-        var t = document.createElementNS(ANS, "text"); t.setAttribute("x", n.x); t.setAttribute("y", n.y + 40); t.setAttribute("text-anchor", "middle"); t.setAttribute("class", "label");
-        t.textContent = n.founder; agN.appendChild(t);
+        /* the name label lives inside the link, so hovering the name plays the same hover animation as the node */
+        var t = document.createElementNS(ANS, "text"); t.setAttribute("x", n.x); t.setAttribute("y", n.y + 40); t.setAttribute("text-anchor", "middle"); t.setAttribute("class", "label"); t.setAttribute("data-founder", slug);
+        t.textContent = n.founder; link.appendChild(t);
         agN.appendChild(link);
       } else { agN.appendChild(c); }
       return c;
+    });
+    /* Hovering the founders' names in the About paragraph plays the same node hover
+       animation on the graph: the photo morph and halo speed-up, nothing more. */
+    document.addEventListener("pointerover", function (e) {
+      var t = e.target.closest ? e.target.closest(".founder-name") : null;
+      if (!t) return;
+      var link = aboutSvg.querySelector('.founder-link[data-founder="' + t.dataset.founder + '"]');
+      if (link) link.classList.add("hovered");
+    });
+    document.addEventListener("pointerout", function (e) {
+      var t = e.target.closest ? e.target.closest(".founder-name") : null;
+      if (!t) return;
+      var link = aboutSvg.querySelector('.founder-link[data-founder="' + t.dataset.founder + '"]');
+      if (link) link.classList.remove("hovered");
     });
     if (!reduce) {
       var aStarted = false, aTurn = 0;

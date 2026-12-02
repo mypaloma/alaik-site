@@ -207,8 +207,8 @@ p { margin: 0 0 1.1em; }
 .family-graph .label, .about-graph .label { font-family: var(--font-display); font-style: italic; font-size: 13px; fill: var(--jade-deep); }
 .about-graph .founder-link { cursor: pointer; }
 .about-graph .photo { opacity: 0; transition: opacity .5s var(--ease); }
-.about-graph .founder-link:hover .photo, .about-graph .founder-link:focus .photo { opacity: 1; }
-.about-graph .founder-link:hover .halo, .about-graph .founder-link:focus .halo { animation-duration: 2.4s; }
+.about-graph .founder-link:hover .photo, .about-graph .founder-link:focus .photo, .about-graph .founder-link.hovered .photo { opacity: 1; }
+.about-graph .founder-link:hover .halo, .about-graph .founder-link:focus .halo, .about-graph .founder-link.hovered .halo { animation-duration: 2.4s; }
 @keyframes halo { 0%,100% { transform: scale(1); opacity: .14; } 50% { transform: scale(1.6); opacity: .05; } }
 
 /* ---------- Cards ---------- */
