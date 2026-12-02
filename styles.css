@@ -344,6 +344,11 @@ p { margin: 0 0 1.1em; }
   .corp-grid { grid-template-columns: 1fr; }
 }
 
+/* ---------- Corporate page: two-card roles grid and engine list ---------- */
+.corp-grid.two { grid-template-columns: repeat(2, 1fr); }
+.corp-engine ul { margin: 1.2rem 0; padding-left: 1.3rem; display: grid; gap: .8rem; }
+@media (max-width: 560px) { .corp-grid.two { grid-template-columns: 1fr; } }
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
