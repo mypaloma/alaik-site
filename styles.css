@@ -124,6 +124,8 @@ p { margin: 0 0 1.1em; }
 .hero .eyebrow { color: var(--jade-soft); }
 .hero h1 em { color: var(--jade-soft); }
 .lede { font-size: 1.22rem; color: var(--on-dark-soft); max-width: 34em; }
+.hero-copy .lede { margin-bottom: .9rem; }
+.hero-copy .lede:last-of-type { margin-bottom: 2.2rem; }
 .hero-badges { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.6rem 0 2.2rem; }
 .hero-badges span {
   font-size: .8rem; padding: .45em 1em; border-radius: 999px; color: var(--on-dark);

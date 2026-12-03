@@ -679,10 +679,10 @@
     return { start: start, reset: reset };
   }
 
-  /* The hero: headline and paragraph, spoken at three times the base reading speed (pace .417), flowing like a wave. */
+  /* The hero: title and every paragraph under it, spoken word by word through the graph (pace .417), flowing like a wave. */
   var heroCanvas = document.querySelector(".hero .mind-canvas");
   if (heroCanvas) {
-    SpokenPassage({ sources: [document.querySelector("#hero-title"), document.querySelector(".hero .lede")],
+    SpokenPassage({ sources: [document.querySelector("#hero-title")].concat(Array.prototype.slice.call(document.querySelectorAll(".hero-copy .lede"))),
       canvas: heroCanvas, hint: document.querySelector(".hero .mind-hint"), replay: document.querySelector(".hero .mind-replay"),
       trigger: heroCanvas, threshold: .3, pace: .417 });
   }
