@@ -125,6 +125,8 @@ p { margin: 0 0 1.1em; }
 .hero h1 em { color: var(--jade-soft); }
 .lede { font-size: 1.22rem; color: var(--on-dark-soft); max-width: 34em; }
 .hero-copy .lede { margin-bottom: .9rem; }
+/* Hero pull line (3 Dec 2026): house .big/.pull treatment on "Let it see..." — same treatment as the raised-section pull line, margins tuned to the hero's .9rem lede rhythm so it sits balanced between the ledes above and below. */
+.hero-copy .pull { margin: 1.4rem 0 1.1rem; }
 .hero-copy .lede:last-of-type { margin-bottom: 2.2rem; }
 .hero-badges { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.6rem 0 2.2rem; }
 .hero-badges span {
