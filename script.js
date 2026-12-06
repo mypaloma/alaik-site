@@ -693,7 +693,7 @@
 
   /* ---------- Explainer video: click-to-play facade loads the YouTube player on demand ---------- */
   var videoPlay = document.querySelector(".video-play");
-  if (videoPlay) {
+  if (videoPlay && videoPlay.tagName === "BUTTON") {
     videoPlay.addEventListener("click", function () {
       var id = videoPlay.getAttribute("data-video");
       var f = document.createElement("iframe");
