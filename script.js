@@ -690,3 +690,18 @@
       onWord: !graph && field && field.glint ? function () { field.glint(); } : null });
   });
 })();
+
+  /* ---------- Explainer video: click-to-play facade loads the YouTube player on demand ---------- */
+  var videoPlay = document.querySelector(".video-play");
+  if (videoPlay) {
+    videoPlay.addEventListener("click", function () {
+      var id = videoPlay.getAttribute("data-video");
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+      f.title = "ALA\u00efK explainer video";
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      f.allowFullscreen = true;
+      f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      videoPlay.replaceWith(f);
+    });
+  }
