@@ -218,12 +218,10 @@
     });
   }
 
-  /* ---------- The joke: the Sprite laughs once, ever ---------- */
+  /* ---------- The joke: the Sprite laughs once per visit ---------- */
   var joke = document.querySelector(".joke");
   if (joke) {
-    var laugh = joke.querySelector(".laugh"), after = joke.querySelector(".joke-after");
-    var KEY = "alaik_jade_heard_the_joke", heard = false;
-    try { heard = localStorage.getItem(KEY) === "1"; } catch (e) {}
+    var laugh = joke.querySelector(".laugh");
     var jokeVoice = SpokenPassage({ sources: joke.querySelectorAll("[data-say]"), manual: true, delay: 300, onFinish: function () { playLaugh(250); } });
     function playLaugh(wait) {
       if (reduce) return;
@@ -240,14 +238,8 @@
       });
     }
     function settle() {
-      if (heard) {
-        after.textContent = "It's heard this one before.";
-        after.classList.add("show");
-      } else {
-        /* The joke is spoken word by word, like every other section, and the laugh follows the punchline. */
-        if (jokeVoice) jokeVoice.start(); else playLaugh();
-        try { localStorage.setItem(KEY, "1"); } catch (e) {}
-      }
+      /* Once per visit: the joke is spoken word by word, like every other section, and the laugh follows the punchline. */
+      if (jokeVoice) jokeVoice.start(); else playLaugh();
     }
     if ("IntersectionObserver" in window) {
       var jo = new IntersectionObserver(function (en) {
