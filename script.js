@@ -122,9 +122,16 @@
         var w = gone ? 1 : Math.max(0, Math.min(1, (Math.abs(v) - .24) / .4));
         w = w * w * (3 - 2 * w);
         if (box) {
-          box.style.opacity = (1 - .9 * w).toFixed(3);
-          box.style.transform = w > .004 ? "scale(" + (1 + (v < 0 ? .07 : -.07) * w).toFixed(4) + ")" : "";
-          box.style.filter = w > .004 ? "blur(" + (7 * w).toFixed(1) + "px)" : "";
+          if (sec.classList.contains("video")) {
+            /* keep the video container crisp: a YouTube player inside a blurred/scaled/faded ancestor fails to initialise */
+            box.style.opacity = "";
+            box.style.transform = "";
+            box.style.filter = "";
+          } else {
+            box.style.opacity = (1 - .9 * w).toFixed(3);
+            box.style.transform = w > .004 ? "scale(" + (1 + (v < 0 ? .07 : -.07) * w).toFixed(4) + ")" : "";
+            box.style.filter = w > .004 ? "blur(" + (7 * w).toFixed(1) + "px)" : "";
+          }
         }
         var f = sec.querySelector(".node-field");
         if (f) f.style.opacity = (.15 + .85 * (1 - w)).toFixed(3);
@@ -697,7 +704,7 @@
     videoPlay.addEventListener("click", function () {
       var id = videoPlay.getAttribute("data-video");
       var f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+      f.src = "https://www.youtube.com/embed/" + id + "?autoplay=1&rel=0";
       f.title = "ALA\u00efK explainer video";
       f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
       f.allowFullscreen = true;
