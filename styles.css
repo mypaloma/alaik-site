@@ -547,3 +547,10 @@ body { background: var(--page); color: #292929; }
 }
 .video-play:hover .video-play-btn, .video-play:focus-visible .video-play-btn { transform: translate(-50%, -50%) scale(1.12); }
 .video-play:focus-visible { outline: 2px solid #b49000; outline-offset: -2px; }
+
+/* ===== The Name section (About page, 7 Dec 2026) ===== */
+.the-name { background: var(--page); }
+.the-name h2 { font-style: italic; }
+.the-name p { color: #5d5960; }
+.the-name p em { color: #6b1568; }
+.the-name .big { color: #292929; }
