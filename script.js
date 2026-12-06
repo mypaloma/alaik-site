@@ -704,7 +704,7 @@
     videoPlay.addEventListener("click", function () {
       var id = videoPlay.getAttribute("data-video");
       var f = document.createElement("iframe");
-      f.src = "https://www.youtube.com/embed/" + id + "?autoplay=1&rel=0";
+      f.src = "https://www.youtube.com/embed/" + id + "?rel=0";
       f.title = "ALA\u00efK explainer video";
       f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
       f.allowFullscreen = true;
