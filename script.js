@@ -222,7 +222,6 @@
   var joke = document.querySelector(".joke");
   if (joke) {
     var laugh = joke.querySelector(".laugh");
-    var jokeVoice = SpokenPassage({ sources: joke.querySelectorAll("[data-say]"), manual: true, delay: 300, onFinish: function () { playLaugh(250); } });
     function playLaugh(wait) {
       if (reduce) return;
       var words = ["ha", "ha", "haha", "ha"];
@@ -238,8 +237,8 @@
       });
     }
     function settle() {
-      /* Once per visit: the joke is spoken word by word, like every other section, and the laugh follows the punchline. */
-      if (jokeVoice) jokeVoice.start(); else playLaugh();
+      /* Once per visit: the lines reveal normally and the laugh follows the punchline. */
+      playLaugh(1600);
     }
     if ("IntersectionObserver" in window) {
       var jo = new IntersectionObserver(function (en) {
