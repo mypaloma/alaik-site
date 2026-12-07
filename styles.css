@@ -569,3 +569,4 @@ body { background: var(--page); color: #292929; }
 .purpose-article p { font-size: 1.02rem; line-height: 1.75; color: #3a3a3a; margin: 0 0 1.1rem; }
 .purpose-article p strong { color: #292929; }
 .purpose-article em { color: #6b1568; font-style: italic; }
+.purpose-open .lede { margin-left: auto; margin-right: auto; }
