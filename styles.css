@@ -555,3 +555,17 @@ body { background: var(--page); color: #292929; }
 .the-name p em { color: #6b1568; }
 .the-name .big { color: #292929; }
 .the-name .eyebrow { color: #6b1568; }
+
+/* ===== Purpose page (8 Dec 2026): long-form reading layout ===== */
+.purpose-open { background: var(--page); }
+.purpose-quote { margin: 1.8rem auto 0; max-width: 620px; border: 0; padding: 0; }
+.purpose-quote p { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: clamp(1.2rem, 2.4vw, 1.5rem); line-height: 1.5; color: #4e0f4c; margin: 0; }
+.purpose-quote cite { display: block; margin-top: .8rem; font-family: var(--font-label); font-style: normal; font-weight: 600; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: #b49000; }
+.purpose-note { margin-top: 1.6rem; font-size: .95rem; color: #5d5960; font-style: italic; }
+.purpose-article { background: var(--page); padding: clamp(2rem, 5vw, 4rem) 0 clamp(4rem, 8vw, 6rem); }
+.purpose-article h2 { font-size: clamp(1.6rem, 3vw, 2rem); margin: 2.6rem 0 1rem; padding-top: 1.4rem; border-top: 1px solid var(--line); color: #292929; }
+.purpose-article h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.purpose-article h3 { font-size: 1.2rem; margin: 1.8rem 0 .6rem; color: #4e0f4c; }
+.purpose-article p { font-size: 1.02rem; line-height: 1.75; color: #3a3a3a; margin: 0 0 1.1rem; }
+.purpose-article p strong { color: #292929; }
+.purpose-article em { color: #6b1568; font-style: italic; }
