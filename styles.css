@@ -28,7 +28,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; } /* clip (not hidden) so the cut's 140% light band cannot be scrolled sideways even programmatically; body overflow-x:hidden below stays as the fallback for browsers without clip support */
 body {
   margin: 0;
   overflow-x: hidden;   /* the cut's light band is 140% wide; it may not drag the page sideways */
@@ -570,3 +570,9 @@ body { background: var(--page); color: #292929; }
 .purpose-article p strong { color: #292929; }
 .purpose-article em { color: #6b1568; font-style: italic; }
 .purpose-open .lede { margin-left: auto; margin-right: auto; }
+
+/* ===== Under the Hood morals section (10 Dec 2026): italic subtitle standing in for the deleted H2 ===== */
+.morals-subtitle { font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.25; margin: 0 0 1.2em; }
+.morals-subtitle em { font-style: italic; font-weight: 600; color: #6b1568; }
+/* Anchor targets must clear the fixed header after a jump (mobile header 83px vs section padding 80px clipped the eyebrow). Applies to every id'd section anchor, incl. index #join. */
+section[id] { scroll-margin-top: 6rem; }
