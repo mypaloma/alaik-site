@@ -643,7 +643,7 @@
       }
       if (mc) msize();
       speaking = true;
-      if (hint) hint.textContent = "Listening\u2026";
+      if (hint) hint.textContent = "Reading\u2026";
       wake();
       timers.push(setTimeout(speakNext, delay));
     }
@@ -696,7 +696,6 @@
       /* No graph here (free, join): each word learned quietly lights one of the section's background nodes */
       onWord: !graph && field && field.glint ? function () { field.glint(); } : null });
   });
-})();
 
   /* ---------- Explainer video: click-to-play facade loads the YouTube player on demand ---------- */
   var videoPlay = document.querySelector(".video-play");
@@ -704,7 +703,7 @@
     videoPlay.addEventListener("click", function () {
       var id = videoPlay.getAttribute("data-video");
       var f = document.createElement("iframe");
-      f.src = "https://www.youtube.com/embed/" + id + "?rel=0";
+      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?rel=0";
       f.title = "ALA\u00efK explainer video";
       f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
       f.allowFullscreen = true;
@@ -712,3 +711,4 @@
       videoPlay.replaceWith(f);
     });
   }
+})();

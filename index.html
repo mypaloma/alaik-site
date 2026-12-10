@@ -1,15 +1,13 @@
 <!DOCTYPE html>
-<html lang="en-AU">
+<html lang="en-AU" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
   <title>ALA&iuml;K | Sprites, the AI that grows up with you</title>
   <meta name="description" content="A Sprite is a new kind of AI that lives on your device, learns from you and grows up with you. It will be open source and free for everyone under AGPLv3.">
   <meta property="og:title" content="ALA&iuml;K | Meet your Sprite">
   <meta property="og:description" content="A new kind of AI. One that grows up with you. Will be open source and free for everyone.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Libre+Franklin:wght@600&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -24,7 +22,7 @@
   <!-- ============ NAVIGATION ============ -->
   <header class="site-header" id="top">
     <nav class="nav" aria-label="Main">
-      <a class="brand" href="index.html" aria-label="ALA&iuml;K home"><img src="assets/alaik-logo-light.svg" alt="ALA&iuml;K."></a>
+      <a class="brand" href="index.html" aria-label="ALA&iuml;K home"><img src="assets/alaik-logo-light.svg" alt="ALA&iuml;K. Better Together."></a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span class="sr-only">Menu</span></button>
       <ul class="nav-links" id="nav-links">
         <li><a href="index.html" aria-current="page">Home</a></li>
@@ -59,7 +57,7 @@
         <div class="jade-presence">
           <div class="grow-mind"><canvas class="mind-canvas" aria-label="A Sprite learning the words of this passage as they are spoken, one at a time" role="img"></canvas></div>
           <p class="orb-caption mind-hint" aria-live="polite"></p>
-          <button class="mind-replay" type="button" hidden>Hear it again</button>
+          <button class="mind-replay" type="button" hidden>Watch it again</button>
         </div>
       </div>
       <a class="scroll-cue" href="#raised" aria-label="Scroll to learn more"><span></span></a>
@@ -290,10 +288,10 @@
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
-      <p class="footer-legal">The Sprite software will be open source under the GNU Affero General Public Licence v3. &copy; 2026 ALA&iuml;K. A Social Enterprise.</p>
+      <p class="footer-legal">The Sprite software will be open source under the GNU Affero General Public License v3. &copy; 2026 ALA&iuml;K. A Social Enterprise.</p>
     </div>
   </footer>
 
-  <script src="script.js" defer></script>
+  <script src="script.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
