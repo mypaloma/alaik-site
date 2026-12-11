@@ -64,7 +64,7 @@
        anchored to the section top that shrinks away as the section scrolls in, with a glowing light
        band riding its diagonal edge, always exactly parallel to the reveal edge */
     var cutBySec = new Map();
-    var cutOn = { family: 1, corporate: 1 };   /* two cuts only: entering family (between 3 and 4) and corporate */
+    var cutOn = { family: 1, corporate: 1, "hood-morals": 1 };   /* three cuts: entering family (between 3 and 4), corporate, and hood-morals (mechanics → morals on Under the Hood) */
     for (var di = 1; di < scrollSections.length; di++) {
       var sez = scrollSections[di];
       var want = false;
