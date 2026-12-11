@@ -407,8 +407,9 @@
   /* ---------- Hood close: a small Sprite network, one node still waiting ----------
      The same shaded-sphere vocabulary as the family graph, in its own isolated scope
      (.hood-cta-graph, hg-* gradients) so the homepage and about graphs are untouched.
-     One node is unclaimed: hover or keyboard focus reveals its question mark and the
-     waiting label. The decorative groups are aria-hidden; the unclaimed node keeps a
+     The centre node is unclaimed and permanently golden; the gold signal lights the left
+     Sprite first, then the centre. Hover or keyboard focus reveals its question mark and
+     the waiting label. The decorative groups are aria-hidden; the unclaimed node keeps a
      persistent accessible name and an aria-describedby link to the label text. */
   var hoodSvg = document.querySelector(".hood-cta-graph svg");
   if (hoodSvg) {
@@ -441,7 +442,7 @@
       if (n.unclaimed) {
         c.setAttribute("tabindex", "0");
         c.setAttribute("role", "img");
-        c.setAttribute("aria-label", "An unclaimed Sprite, waiting for its human");
+        c.setAttribute("aria-label", "An unclaimed Sprite, waiting for You");
         c.setAttribute("aria-describedby", "hood-waiting-text");
         var halo = document.createElementNS(HNS, "circle"); halo.setAttribute("cx", n.x); halo.setAttribute("cy", n.y); halo.setAttribute("r", 20); halo.setAttribute("class", "halo"); c.appendChild(halo);
         var hit = document.createElementNS(HNS, "circle"); hit.setAttribute("cx", n.x); hit.setAttribute("cy", n.y); hit.setAttribute("r", 18); hit.setAttribute("class", "hit"); c.appendChild(hit);
@@ -450,7 +451,8 @@
         c.setAttribute("aria-hidden", "true");
       }
       var sphere = document.createElementNS(HNS, "circle"); sphere.setAttribute("cx", n.x); sphere.setAttribute("cy", n.y); sphere.setAttribute("r", n.unclaimed ? 11 : 7.5);
-      sphere.setAttribute("class", "sphere"); sphere.setAttribute("fill", "url(#hg-sphere)"); c.appendChild(sphere);
+      /* The waiting centre Sprite is permanently golden: a static gold fill, visible under reduced motion. Claimed Sprites stay purple. */
+      sphere.setAttribute("class", "sphere"); sphere.setAttribute("fill", n.unclaimed ? "url(#hg-sphere-lit)" : "url(#hg-sphere)"); c.appendChild(sphere);
       if (!n.unclaimed) {
         var glint = document.createElementNS(HNS, "circle"); glint.setAttribute("cx", n.x); glint.setAttribute("cy", n.y); glint.setAttribute("r", 7.5);
         glint.setAttribute("class", "glint"); glint.setAttribute("fill", "url(#hg-sphere-lit)"); c.appendChild(glint);
@@ -458,21 +460,38 @@
         var q = document.createElementNS(HNS, "text"); q.setAttribute("x", n.x); q.setAttribute("y", n.y); q.setAttribute("text-anchor", "middle"); q.setAttribute("dominant-baseline", "central"); q.setAttribute("class", "q-mark");
         q.textContent = "?"; c.appendChild(q);
         var t = document.createElementNS(HNS, "text"); t.setAttribute("x", n.x); t.setAttribute("y", n.y + 34); t.setAttribute("text-anchor", "middle"); t.setAttribute("class", "label waiting-label"); t.setAttribute("id", "hood-waiting-text"); t.setAttribute("role", "tooltip");
-        t.textContent = "This Sprite is waiting for its human."; c.appendChild(t);
+        t.textContent = "This Sprite is waiting for You."; c.appendChild(t);
       }
       hgN.appendChild(c);
       return c;
     });
     if (!reduce) {
       var hStarted = false;
+      /* Gold signal sequence: the pulse travels from the left Sprite (node 4) to the waiting
+         centre Sprite (node 3) along their shared edge, reversed. The left Sprite lights first,
+         then the centre. Ambient purple pulses keep the other edges alive; claimed Sprites stay
+         purple. */
+      var hSeqIdx = 0;
+      for (var hi = 0; hi < hEdges.length; hi++) {
+        if ((hEdges[hi][0] === 3 && hEdges[hi][1] === 4) || (hEdges[hi][0] === 4 && hEdges[hi][1] === 3)) { hSeqIdx = hi; }
+      }
+      var hSeq = hPaths[hSeqIdx];
       function sendHoodPulse() {
-        var e = hPaths[(Math.random() * hPaths.length) | 0];
-        e.pulse.classList.remove("run"); void e.pulse.getBoundingClientRect(); e.pulse.classList.add("run");
+        hSeq.pulse.classList.remove("run-rev"); void hSeq.pulse.getBoundingClientRect(); hSeq.pulse.classList.add("run-rev");
         setTimeout(function () {
-          var c = hCircles[e.to];
-          if (!c.classList.contains("unclaimed")) { c.classList.add("lit"); setTimeout(function () { c.classList.remove("lit"); }, 1600); }
+          var left = hCircles[4];
+          left.classList.add("lit"); setTimeout(function () { left.classList.remove("lit"); }, 1600);
+        }, 300);
+        setTimeout(function () {
+          var centre = hCircles[3];
+          centre.classList.add("lit"); setTimeout(function () { centre.classList.remove("lit"); }, 1600);
         }, 2300);
-        setTimeout(sendHoodPulse, 1800 + Math.random() * 1800);
+        setTimeout(function () {
+          var e = hPaths[(Math.random() * hPaths.length) | 0];
+          if (e === hSeq) { e = hPaths[0]; }
+          e.pulse.classList.remove("run"); void e.pulse.getBoundingClientRect(); e.pulse.classList.add("run");
+        }, 3400 + Math.random() * 1200);
+        setTimeout(sendHoodPulse, 5600 + Math.random() * 1800);
       }
       if ("IntersectionObserver" in window) {
         new IntersectionObserver(function (en) { if (en[0].isIntersecting && !hStarted) { hStarted = true; sendHoodPulse(); } }, { threshold: .3 }).observe(hoodSvg);

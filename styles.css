@@ -171,9 +171,9 @@ p { margin: 0 0 1.1em; }
   border: 1px solid rgba(217,169,214,.25); background: rgba(217,169,214,.06);
 }
 .cta-row { display: flex; flex-wrap: wrap; gap: 1rem; }
-/* UTH (10 Dec 2026): centre the opening (page-open) and close (hood-cta) button rows. */
+/* UTH: centre the opening (page-open) button row. The close (hood-cta) is a two-column split, so its button row aligns left with the text (11 Dec 2026). */
 .page-open .cta-row { justify-content: center; }
-.hood-cta .cta-row { justify-content: center; }
+.hood-cta .cta-row { justify-content: flex-start; }
 /* Contribute (11 Dec 2026): centre the closing Support today. button row, scoped to give-cta only. */
 .give-cta .cta-row { justify-content: center; }
 .hero .btn-ghost { color: var(--on-dark); }
@@ -675,19 +675,25 @@ p.corp-stat { background: #fff; border: 1px solid var(--line); border-left: 3px 
 }
 
 /* ===== Under the Hood close (11 Dec 2026): pull-quote breathing room, lighter section padding,
-   and a small waiting-Sprite network in the family-graph vocabulary (shaded spheres, curved trust
-   edges, travelling pulses). UTH-scoped selectors only: the corporate pull-quote and the homepage
-   family/about graphs keep their own rules. The unclaimed node reveals its question mark and label
-   on hover and keyboard focus; the dashed gold ring is the focus indicator. All animation rides the
-   existing keyframes and stops under the global prefers-reduced-motion block above. ===== */
+   and a two-column close on the site's .split pattern: text left, waiting-Sprite network right,
+   stacked cleanly on mobile. The network keeps the family-graph vocabulary (shaded spheres, curved
+   trust edges, travelling pulses). UTH-scoped selectors only: the corporate pull-quote and the
+   homepage family/about graphs keep their own rules. The centre Sprite is the unclaimed one and is
+   permanently golden (static fill, so reduced-motion users see the special node too); the gold
+   signal lights the left Sprite first, then the centre. The unclaimed node reveals its question
+   mark and label on hover and keyboard focus; the dashed gold ring is the focus indicator. All
+   animation rides the existing keyframes and stops under the global prefers-reduced-motion block
+   above. ===== */
 .hood-plain .pull { margin: 3.2rem 0; }
 .hood-morals .pull { margin: 3.8rem 0; }
 .hood-cta { padding: clamp(4rem, 8vw, 7rem) 0; }
-.hood-cta-graph { max-width: 420px; margin: 0 auto 2.4rem; }
+.hood-cta .split-text .big { color: var(--text); }
+.hood-cta-graph { max-width: 420px; margin: 0 auto; }
 .hood-cta-graph svg { display: block; width: 100%; height: auto; overflow: visible; }
 .hood-cta-graph .edge { stroke: var(--jade-deep); stroke-opacity: .28; stroke-width: 1.2; fill: none; }
 .hood-cta-graph .pulse { stroke: var(--jade); stroke-width: 2.2; stroke-linecap: round; fill: none; stroke-dasharray: 10 400; stroke-dashoffset: 410; opacity: 0; }
 .hood-cta-graph .pulse.run { animation: pulse-run 2.8s var(--ease) forwards; }
+.hood-cta-graph .pulse.run-rev { animation: pulse-run-rev 2.8s var(--ease) forwards; }
 .hood-cta-graph .node { fill: none; stroke: none; }
 .hood-cta-graph .node .glint { opacity: 0; transition: opacity 1.2s var(--ease); }
 .hood-cta-graph .node.lit .glint { opacity: 1; }
@@ -696,9 +702,18 @@ p.corp-stat { background: #fff; border: 1px solid var(--line); border-left: 3px 
 .hood-cta-graph .unclaimed { cursor: pointer; outline: none; }
 .hood-cta-graph .unclaimed .hit { fill: transparent; }
 .hood-cta-graph .unclaimed .focus-ring { fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-dasharray: 3 3; opacity: 0; transition: opacity .3s var(--ease); }
-.hood-cta-graph .unclaimed .q-mark { font-family: var(--font-display); font-weight: 600; font-size: 14px; fill: #fff3c4; opacity: 0; transition: opacity .5s var(--ease); pointer-events: none; }
+.hood-cta-graph .unclaimed .q-mark { font-family: var(--font-display); font-weight: 600; font-size: 14px; fill: var(--jade-deep); opacity: 0; transition: opacity .5s var(--ease); pointer-events: none; }
 .hood-cta-graph .waiting-label { opacity: 0; transition: opacity .6s var(--ease); pointer-events: none; }
 .hood-cta-graph .unclaimed:hover .halo, .hood-cta-graph .unclaimed:focus .halo { fill: var(--gold); animation-duration: 2.4s; }
 .hood-cta-graph .unclaimed:hover .q-mark, .hood-cta-graph .unclaimed:focus .q-mark,
 .hood-cta-graph .unclaimed:hover .waiting-label, .hood-cta-graph .unclaimed:focus .waiting-label { opacity: 1; }
 .hood-cta-graph .unclaimed:focus .focus-ring { opacity: 1; }
+/* The waiting Sprite is golden at rest: the sphere carries a static gold fill (script.js) and the
+   halo breathes soft gold, so the special node reads even with motion reduced. A signal arrival
+   briefly brightens the sphere and bursts the halo. */
+.hood-cta-graph .unclaimed .halo { fill: var(--gold); opacity: .2; animation: halo-gold 5s ease-in-out infinite; }
+@keyframes halo-gold { 0%,100% { transform: scale(1); opacity: .2; } 50% { transform: scale(1.5); opacity: .07; } }
+.hood-cta-graph .unclaimed .sphere { transition: filter .6s var(--ease); }
+.hood-cta-graph .unclaimed.lit .halo { animation: halo-gold-lit 1.6s var(--ease); }
+@keyframes halo-gold-lit { 0% { transform: scale(1); opacity: .5; } 100% { transform: scale(2); opacity: .12; } }
+.hood-cta-graph .unclaimed.lit .sphere { filter: brightness(1.25) drop-shadow(0 0 5px rgba(217,179,32,.75)); }
