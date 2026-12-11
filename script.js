@@ -404,6 +404,82 @@
     }
   }
 
+  /* ---------- Hood close: a small Sprite network, one node still waiting ----------
+     The same shaded-sphere vocabulary as the family graph, in its own isolated scope
+     (.hood-cta-graph, hg-* gradients) so the homepage and about graphs are untouched.
+     One node is unclaimed: hover or keyboard focus reveals its question mark and the
+     waiting label. The decorative groups are aria-hidden; the unclaimed node keeps a
+     persistent accessible name and an aria-describedby link to the label text. */
+  var hoodSvg = document.querySelector(".hood-cta-graph svg");
+  if (hoodSvg) {
+    var HNS = "http://www.w3.org/2000/svg";
+    var hNodes = [
+      { x: 110, y: 72 }, { x: 288, y: 62 }, { x: 334, y: 156 },
+      { x: 200, y: 148, unclaimed: true }, { x: 66, y: 158 }
+    ];
+    var hEdges = [[0, 1], [0, 3], [0, 4], [1, 2], [1, 3], [2, 3], [3, 4]];
+    var hgE = document.createElementNS(HNS, "g"), hgP = document.createElementNS(HNS, "g"), hgN = document.createElementNS(HNS, "g");
+    hgE.setAttribute("aria-hidden", "true"); hgP.setAttribute("aria-hidden", "true");
+    var hgDefs = document.createElementNS(HNS, "defs");
+    [["hg-sphere", "#e9c6e6", "#8e2b8a", "#3d0b3b"], ["hg-sphere-lit", "#fff3c4", "#d9b320", "#7a6100"]].forEach(function (g) {
+      var rg = document.createElementNS(HNS, "radialGradient"); rg.setAttribute("id", g[0]); rg.setAttribute("cx", ".5"); rg.setAttribute("cy", ".5"); rg.setAttribute("r", ".5"); rg.setAttribute("fx", ".33"); rg.setAttribute("fy", ".3");
+      [[0, g[1]], [.35, g[2]], [1, g[3]]].forEach(function (st) { var s = document.createElementNS(HNS, "stop"); s.setAttribute("offset", st[0]); s.setAttribute("stop-color", st[1]); rg.appendChild(s); });
+      hgDefs.appendChild(rg);
+    });
+    hoodSvg.append(hgDefs, hgE, hgP, hgN);
+    var hPaths = hEdges.map(function (e) {
+      var a = hNodes[e[0]], b = hNodes[e[1]];
+      var mx = (a.x + b.x) / 2 + (a.y - b.y) * .12, my = (a.y + b.y) / 2 + (b.x - a.x) * .12;
+      var dAttr = "M" + a.x + " " + a.y + " Q" + mx + " " + my + " " + b.x + " " + b.y;
+      var base = document.createElementNS(HNS, "path"); base.setAttribute("d", dAttr); base.setAttribute("class", "edge"); hgE.appendChild(base);
+      var pl = document.createElementNS(HNS, "path"); pl.setAttribute("d", dAttr); pl.setAttribute("class", "pulse"); hgP.appendChild(pl);
+      return { pulse: pl, to: e[1] };
+    });
+    var hCircles = hNodes.map(function (n) {
+      var c = document.createElementNS(HNS, "g");
+      c.setAttribute("class", "node" + (n.unclaimed ? " unclaimed" : ""));
+      if (n.unclaimed) {
+        c.setAttribute("tabindex", "0");
+        c.setAttribute("role", "img");
+        c.setAttribute("aria-label", "An unclaimed Sprite, waiting for its human");
+        c.setAttribute("aria-describedby", "hood-waiting-text");
+        var halo = document.createElementNS(HNS, "circle"); halo.setAttribute("cx", n.x); halo.setAttribute("cy", n.y); halo.setAttribute("r", 20); halo.setAttribute("class", "halo"); c.appendChild(halo);
+        var hit = document.createElementNS(HNS, "circle"); hit.setAttribute("cx", n.x); hit.setAttribute("cy", n.y); hit.setAttribute("r", 18); hit.setAttribute("class", "hit"); c.appendChild(hit);
+        var ring = document.createElementNS(HNS, "circle"); ring.setAttribute("cx", n.x); ring.setAttribute("cy", n.y); ring.setAttribute("r", 16.5); ring.setAttribute("class", "focus-ring"); c.appendChild(ring);
+      } else {
+        c.setAttribute("aria-hidden", "true");
+      }
+      var sphere = document.createElementNS(HNS, "circle"); sphere.setAttribute("cx", n.x); sphere.setAttribute("cy", n.y); sphere.setAttribute("r", n.unclaimed ? 11 : 7.5);
+      sphere.setAttribute("class", "sphere"); sphere.setAttribute("fill", "url(#hg-sphere)"); c.appendChild(sphere);
+      if (!n.unclaimed) {
+        var glint = document.createElementNS(HNS, "circle"); glint.setAttribute("cx", n.x); glint.setAttribute("cy", n.y); glint.setAttribute("r", 7.5);
+        glint.setAttribute("class", "glint"); glint.setAttribute("fill", "url(#hg-sphere-lit)"); c.appendChild(glint);
+      } else {
+        var q = document.createElementNS(HNS, "text"); q.setAttribute("x", n.x); q.setAttribute("y", n.y); q.setAttribute("text-anchor", "middle"); q.setAttribute("dominant-baseline", "central"); q.setAttribute("class", "q-mark");
+        q.textContent = "?"; c.appendChild(q);
+        var t = document.createElementNS(HNS, "text"); t.setAttribute("x", n.x); t.setAttribute("y", n.y + 34); t.setAttribute("text-anchor", "middle"); t.setAttribute("class", "label waiting-label"); t.setAttribute("id", "hood-waiting-text"); t.setAttribute("role", "tooltip");
+        t.textContent = "This Sprite is waiting for its human."; c.appendChild(t);
+      }
+      hgN.appendChild(c);
+      return c;
+    });
+    if (!reduce) {
+      var hStarted = false;
+      function sendHoodPulse() {
+        var e = hPaths[(Math.random() * hPaths.length) | 0];
+        e.pulse.classList.remove("run"); void e.pulse.getBoundingClientRect(); e.pulse.classList.add("run");
+        setTimeout(function () {
+          var c = hCircles[e.to];
+          if (!c.classList.contains("unclaimed")) { c.classList.add("lit"); setTimeout(function () { c.classList.remove("lit"); }, 1600); }
+        }, 2300);
+        setTimeout(sendHoodPulse, 1800 + Math.random() * 1800);
+      }
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (en) { if (en[0].isIntersecting && !hStarted) { hStarted = true; sendHoodPulse(); } }, { threshold: .3 }).observe(hoodSvg);
+      } else { sendHoodPulse(); }
+    }
+  }
+
   /* ---------- Growth rings: the Sprite grows as you read ---------- */
   var growth = document.querySelector(".growth");
   if (growth && !reduce) {

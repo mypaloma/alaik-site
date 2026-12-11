@@ -671,3 +671,32 @@ p.corp-stat { background: #fff; border: 1px solid var(--line); border-left: 3px 
   .corp-diagram .cd-wide { display: none; }
   .corp-diagram .cd-stacked { display: block; max-width: 340px; margin: 0 auto; }
 }
+
+/* ===== Under the Hood close (11 Dec 2026): pull-quote breathing room, lighter section padding,
+   and a small waiting-Sprite network in the family-graph vocabulary (shaded spheres, curved trust
+   edges, travelling pulses). UTH-scoped selectors only: the corporate pull-quote and the homepage
+   family/about graphs keep their own rules. The unclaimed node reveals its question mark and label
+   on hover and keyboard focus; the dashed gold ring is the focus indicator. All animation rides the
+   existing keyframes and stops under the global prefers-reduced-motion block above. ===== */
+.hood-plain .pull { margin: 3.2rem 0; }
+.hood-morals .pull { margin: 3.8rem 0; }
+.hood-cta { padding: clamp(4rem, 8vw, 7rem) 0; }
+.hood-cta-graph { max-width: 420px; margin: 0 auto 2.4rem; }
+.hood-cta-graph svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hood-cta-graph .edge { stroke: var(--jade-deep); stroke-opacity: .28; stroke-width: 1.2; fill: none; }
+.hood-cta-graph .pulse { stroke: var(--jade); stroke-width: 2.2; stroke-linecap: round; fill: none; stroke-dasharray: 10 400; stroke-dashoffset: 410; opacity: 0; }
+.hood-cta-graph .pulse.run { animation: pulse-run 2.8s var(--ease) forwards; }
+.hood-cta-graph .node { fill: none; stroke: none; }
+.hood-cta-graph .node .glint { opacity: 0; transition: opacity 1.2s var(--ease); }
+.hood-cta-graph .node.lit .glint { opacity: 1; }
+.hood-cta-graph .halo { fill: var(--jade); opacity: .14; transform-box: fill-box; transform-origin: center; animation: halo 5s ease-in-out infinite; transition: fill .6s var(--ease); }
+.hood-cta-graph .label { font-family: var(--font-display); font-style: italic; font-size: 13px; fill: var(--jade-deep); }
+.hood-cta-graph .unclaimed { cursor: pointer; outline: none; }
+.hood-cta-graph .unclaimed .hit { fill: transparent; }
+.hood-cta-graph .unclaimed .focus-ring { fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-dasharray: 3 3; opacity: 0; transition: opacity .3s var(--ease); }
+.hood-cta-graph .unclaimed .q-mark { font-family: var(--font-display); font-weight: 600; font-size: 14px; fill: #fff3c4; opacity: 0; transition: opacity .5s var(--ease); pointer-events: none; }
+.hood-cta-graph .waiting-label { opacity: 0; transition: opacity .6s var(--ease); pointer-events: none; }
+.hood-cta-graph .unclaimed:hover .halo, .hood-cta-graph .unclaimed:focus .halo { fill: var(--gold); animation-duration: 2.4s; }
+.hood-cta-graph .unclaimed:hover .q-mark, .hood-cta-graph .unclaimed:focus .q-mark,
+.hood-cta-graph .unclaimed:hover .waiting-label, .hood-cta-graph .unclaimed:focus .waiting-label { opacity: 1; }
+.hood-cta-graph .unclaimed:focus .focus-ring { opacity: 1; }
