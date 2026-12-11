@@ -688,7 +688,12 @@ p.corp-stat { background: #fff; border: 1px solid var(--line); border-left: 3px 
 .hood-morals .pull { margin: 3.8rem 0; }
 .hood-cta { padding: clamp(4rem, 8vw, 7rem) 0; }
 .hood-cta .split-text .big { color: var(--text); }
-.hood-cta-graph { max-width: 420px; margin: 0 auto; }
+/* UTH close fix (11 Dec 2026): the closing line is its own paragraph with extra room above it,
+   so it stands apart and lands with weight. Scoped to the hood close only. */
+.hood-cta .hood-final-line { margin-top: 3rem; }
+/* UTH close fix (11 Dec 2026): the 420px cap is gone. The network fills its split column at the
+   same visual scale as the homepage family/about graphs (svg width:100%, no max-width cap). */
+.hood-cta-graph { width: 100%; }
 .hood-cta-graph svg { display: block; width: 100%; height: auto; overflow: visible; }
 .hood-cta-graph .edge { stroke: var(--jade-deep); stroke-opacity: .28; stroke-width: 1.2; fill: none; }
 .hood-cta-graph .pulse { stroke: var(--jade); stroke-width: 2.2; stroke-linecap: round; fill: none; stroke-dasharray: 10 400; stroke-dashoffset: 410; opacity: 0; }
