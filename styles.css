@@ -444,8 +444,6 @@ h1 em, h2 em { font-style: italic; font-weight: 600; }
 .joke-line { font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 500; }
 .joke-punch { font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 600; }
 .pull { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.45; color: var(--jade-deep) !important; border-left: 2px solid var(--gold); padding-left: 1.1rem; margin: 1.6rem 0; }
-/* Contribute pull variant: the house .pull treatment at a slightly larger than body size for the give-who closing paragraph. Scoped class so other pages' .pull keeps the display clamp. */
-.give-pull { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.15rem; line-height: 1.45; color: var(--jade-deep) !important; border-left: 2px solid var(--gold); padding-left: 1.1rem; margin: 1.6rem 0; }
 .tagline { font-size: 1.2rem; font-weight: 500; }
 
 /* ===== Light theme (Andrew, 21 Nov 2026): mostly #f9f9f9, tints for blocks, purple only as accent markers ===== */
