@@ -176,6 +176,8 @@ p { margin: 0 0 1.1em; }
 .hood-cta .cta-row { justify-content: flex-start; }
 /* Contribute (11 Dec 2026): centre the closing Support today. button row, scoped to give-cta only. */
 .give-cta .cta-row { justify-content: center; }
+/* About (11 Dec 2026): centre the closing Be part of the story. button row, scoped to about-cta only. */
+.about-cta .cta-row { justify-content: center; }
 .hero .btn-ghost { color: var(--on-dark); }
 
 .jade-presence { position: relative; display: grid; place-items: center; aspect-ratio: 1; }
@@ -555,6 +557,22 @@ body { background: var(--page); color: #292929; }
   border: 1px solid rgba(107,21,104,.18); pointer-events: none;
 }
 .founder-photo.tall img { object-position: center 32%; }
+/* LinkedIn portrait links (11 Dec 2026): the anchor hugs the same centred 300px box as the figure,
+   so the round portrait is one click target opening LinkedIn in a new tab. Radius keeps the
+   keyboard focus ring circular, matching the crop. */
+.founder-linkedin { display: block; max-width: 300px; margin: 0 auto; border-radius: 50%; }
+/* Founder portraits fly in from the sides (11 Dec 2026): Andrew from the left, Regina from the
+   right, riding the existing .reveal IntersectionObserver with the same 1.1s fade and easing.
+   Only the resting translate direction changes; .is-visible settles to none as usual. */
+.js .founder-photo.reveal.fly-left { translate: -64px 0; }
+.js .founder-photo.reveal.fly-right { translate: 64px 0; }
+.js .founder-photo.reveal.fly-left.is-visible,
+.js .founder-photo.reveal.fly-right.is-visible { translate: none; }
+/* Reduced motion: portraits static and fully visible, same guarantee as the global .reveal reset. */
+@media (prefers-reduced-motion: reduce) {
+  .js .founder-photo.reveal.fly-left,
+  .js .founder-photo.reveal.fly-right { opacity: 1; translate: none; transform: none; filter: none; }
+}
 .founder-quote {
   font-family: var(--font-display); font-style: italic; font-weight: 500;
   font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.45; color: #292929;
