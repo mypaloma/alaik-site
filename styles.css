@@ -396,9 +396,8 @@ p { margin: 0 0 1.1em; }
   .corp-grid { grid-template-columns: 1fr; }
 }
 
-/* ---------- Corporate page: two-card roles grid and engine list ---------- */
+/* ---------- Corporate page: two-card grids (entity structure, licence tracks) ---------- */
 .corp-grid.two { grid-template-columns: repeat(2, 1fr); }
-.corp-engine ul { margin: 1.2rem 0; padding-left: 1.3rem; display: grid; gap: .8rem; }
 @media (max-width: 560px) { .corp-grid.two { grid-template-columns: 1fr; } }
 
 /* ---------- Reduced motion ---------- */
@@ -618,3 +617,54 @@ body { background: var(--page); color: #292929; }
 .morals-subtitle em { font-style: italic; font-weight: 600; color: #292929; }
 /* Anchor targets must clear the fixed header after a jump (mobile header 83px vs section padding 80px clipped the eyebrow). Applies to every id'd section anchor, incl. index #join. */
 section[id] { scroll-margin-top: 6rem; }
+
+/* ===== Corporate Solutions rework (11 Dec 2026): two-entity structure, continual-learning difference,
+   staggered value cards, service-provider diagram, two-track licence. Corporate-only classes; the
+   diagram is static SVG with CSS pulses (script.js draws .family-graph only on the home page). ===== */
+.corp-entity { padding: 2.2rem; }
+.corp-entity-head { min-height: 5.1rem; }
+.corp-entity-head h3 { margin-bottom: .35rem; }
+.corp-entity-head h3::before { content: ""; display: block; width: 28px; height: 3px; border-radius: 2px; background: #6b1568; margin-bottom: .9rem; }
+p.corp-entity-tas { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.05rem; color: var(--text-soft); margin: 0; }
+.corp-entity > p { font-size: 1rem; line-height: 1.65; margin: 0; }
+
+p.corp-stat { background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: var(--radius); padding: 1.7rem 2rem; margin: 2rem 0 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.1rem, 1.9vw, 1.3rem); line-height: 1.5; color: #292929; }
+.corp-stat strong { color: var(--jade-deep); font-weight: 600; }
+
+/* Staggered value cards: row 1 offset left of the frame, row 2 offset right. Margins (not transforms)
+   so the shared pointer-tilt on .corp-card keeps working. Mobile stacks single column, no offsets. */
+.corp-values-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; margin: 3rem 0 1rem; perspective: 1100px; }
+.corp-values-grid .corp-card:nth-child(1), .corp-values-grid .corp-card:nth-child(2) { margin-right: clamp(1.2rem, 4vw, 3.5rem); }
+.corp-values-grid .corp-card:nth-child(3), .corp-values-grid .corp-card:nth-child(4) { margin-left: clamp(1.2rem, 4vw, 3.5rem); }
+.corp-value { padding: 2.2rem; }
+.corp-value h3 { margin-bottom: .8rem; }
+.corp-value h3::before { content: ""; display: block; width: 28px; height: 3px; border-radius: 2px; background: #6b1568; margin-bottom: .9rem; }
+.corp-value p { font-size: 1rem; line-height: 1.65; }
+@media (max-width: 760px) {
+  .corp-values-grid { grid-template-columns: 1fr; }
+  .corp-values-grid .corp-card:nth-child(1), .corp-values-grid .corp-card:nth-child(2),
+  .corp-values-grid .corp-card:nth-child(3), .corp-values-grid .corp-card:nth-child(4) { margin-left: 0; margin-right: 0; }
+}
+
+.corp-track { padding: 2.2rem; }
+.corp-track h3::before { content: ""; display: block; width: 28px; height: 3px; border-radius: 2px; background: #6b1568; margin-bottom: .9rem; }
+.corp-track p { font-size: 1rem; line-height: 1.65; margin: 0; }
+
+/* Service-provider diagram: shaded spheres, curved edges and travelling pulses in the family-graph
+   vocabulary. Wide layout on desktop, stacked layout on small screens (labels stay readable). */
+.corp-diagram { margin: 2.6rem auto 2.4rem; max-width: 720px; }
+.corp-diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
+.corp-diagram .cd-stacked { display: none; }
+.corp-diagram .edge { stroke: var(--jade-deep); stroke-opacity: .28; stroke-width: 1.2; fill: none; }
+.corp-diagram .cd-swarm-links path { stroke: var(--jade-deep); stroke-opacity: .22; stroke-width: 1; fill: none; }
+.corp-diagram .pulse { stroke: var(--jade); stroke-width: 2.2; stroke-linecap: round; fill: none; stroke-dasharray: 10 400; stroke-dashoffset: 410; opacity: 0; animation: cd-pulse 6s var(--ease) infinite; }
+.corp-diagram .pulse.p2 { animation-delay: 3s; }
+@keyframes cd-pulse { 0% { stroke-dashoffset: 410; opacity: 0; } 6% { opacity: .95; } 50% { stroke-dashoffset: 0; opacity: .95; } 58% { opacity: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.corp-diagram .halo { fill: var(--jade); opacity: .14; transform-box: fill-box; transform-origin: center; animation: halo 5s ease-in-out infinite; }
+.corp-diagram .cd-label { font-family: var(--font-display); font-style: italic; font-size: 15px; fill: var(--jade-deep); }
+.corp-diagram .cd-sublabel { font-family: var(--font-display); font-style: italic; font-size: 12.5px; fill: var(--text-soft); }
+.corp-diagram .cd-boundary { fill: rgba(241,233,240,.5); stroke: rgba(78,15,76,.25); stroke-width: 1.2; stroke-dasharray: 5 5; }
+@media (max-width: 700px) {
+  .corp-diagram .cd-wide { display: none; }
+  .corp-diagram .cd-stacked { display: block; max-width: 340px; margin: 0 auto; }
+}
