@@ -528,6 +528,25 @@
   }
 
 
+  /* ---------- Contact form: thank-you banner on the FormSubmit return ----------
+     The form POSTs to FormSubmit without JS. After delivery, FormSubmit redirects back
+     to contact.html?sent=1: reveal the banner near the form, bring it into view, and
+     clean the param so a refresh does not re-show it. */
+  var contactForm = document.querySelector(".contact-form");
+  if (contactForm) {
+    var contactParams = new URLSearchParams(window.location.search);
+    if (contactParams.get("sent") === "1") {
+      var contactBanner = document.getElementById("contact-success");
+      if (contactBanner) {
+        contactBanner.hidden = false;
+        contactBanner.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+      }
+      contactParams.delete("sent");
+      var contactQs = contactParams.toString();
+      window.history.replaceState(null, "", window.location.pathname + (contactQs ? "?" + contactQs : "") + window.location.hash);
+    }
+  }
+
   /* ---------- Hero field: touch support ---------- */
   if (canvas) {
     var hero2 = canvas.parentElement;

@@ -587,9 +587,6 @@ body { background: var(--page); color: #292929; }
 .page-open .big { max-width: 42em; margin-left: auto; margin-right: auto; color: var(--text-soft); }
 .deep-h { margin-top: 2.2rem; font-size: 1.35rem; color: #292929; }
 .deep-h::before { content: ""; display: block; width: 28px; height: 3px; border-radius: 2px; background: #6b1568; margin-bottom: .8rem; }
-.contact-email { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.4rem, 2.6vw, 2rem); margin: 1.6rem 0; }
-.contact-email a { color: #6b1568; text-decoration: none; }
-.contact-email a:hover { text-decoration: underline; }
 .detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
 @media (max-width: 960px) { .detail-grid { grid-template-columns: 1fr; } }
 
@@ -745,3 +742,31 @@ p.corp-stat { background: #fff; border: 1px solid var(--line); border-left: 3px 
 .hood-cta-graph .unclaimed.lit .halo { animation: halo-gold-lit 1.6s var(--ease); }
 @keyframes halo-gold-lit { 0% { transform: scale(1); opacity: .5; } 100% { transform: scale(2); opacity: .12; } }
 .hood-cta-graph .unclaimed.lit .sphere { filter: brightness(1.25) drop-shadow(0 0 5px rgba(217,179,32,.75)); }
+
+/* ===== Contact page (11 Dec 2026): FormSubmit contact form + thank-you banner =====
+   The form POSTs straight to FormSubmit and works without JS. script.js reveals the
+   banner on the ?sent=1 return redirect. Fields follow the light-theme join-form
+   treatment (white, soft ink border, purple focus) with a soft ring for keyboard users;
+   labels use the house label face, the banner the house display face with a gold edge.
+   The _honey honeypot stays hidden and out of the tab order; FormSubmit drops any
+   submission that fills it. */
+.contact-form { display: grid; gap: 1.4rem; margin-top: 1.8rem; }
+.contact-form .form-field { display: grid; gap: .5rem; margin: 0; }
+.contact-form label { font-family: var(--font-label); font-weight: 600; font-size: .85rem; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; color: var(--jade-deep); }
+.contact-form input[type="text"], .contact-form input[type="email"], .contact-form textarea {
+  width: 100%; padding: .95em 1.3em; border-radius: 14px; font: inherit; font-size: .98rem;
+  border: 1px solid rgba(41,41,41,.15); background: #fff; color: #292929;
+  transition: border-color .5s var(--ease), box-shadow .5s var(--ease);
+}
+.contact-form textarea { min-height: 9.5rem; resize: vertical; line-height: 1.6; }
+.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: #6b1568; box-shadow: 0 0 0 4px rgba(107,21,104,.1); }
+.contact-form input::placeholder, .contact-form textarea::placeholder { color: #5d5960; }
+.contact-form .btn { justify-self: start; margin-top: .2rem; }
+.contact-honey { display: none; }
+p.contact-success {
+  margin: 1.8rem 0 0; padding: 1.3rem 1.6rem; border-radius: var(--radius);
+  background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--gold);
+  font-family: var(--font-display); font-weight: 500; font-size: 1.05rem; line-height: 1.5; color: #292929;
+  box-shadow: 0 20px 40px -30px rgba(22,20,22,.35);
+}
+p.contact-success[hidden] { display: none; }
