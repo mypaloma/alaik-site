@@ -442,6 +442,8 @@ h1 em, h2 em { font-style: italic; font-weight: 600; }
 .joke-line { font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 500; }
 .joke-punch { font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 600; }
 .pull { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.45; color: var(--jade-deep) !important; border-left: 2px solid var(--gold); padding-left: 1.1rem; margin: 1.6rem 0; }
+/* Contribute pull variant: the house .pull treatment at a slightly larger than body size for the give-who closing paragraph. Scoped class so other pages' .pull keeps the display clamp. */
+.give-pull { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.15rem; line-height: 1.45; color: var(--jade-deep) !important; border-left: 2px solid var(--gold); padding-left: 1.1rem; margin: 1.6rem 0; }
 .tagline { font-size: 1.2rem; font-weight: 500; }
 
 /* ===== Light theme (Andrew, 21 Nov 2026): mostly #f9f9f9, tints for blocks, purple only as accent markers ===== */
@@ -643,8 +645,6 @@ p.corp-stat { background: #fff; border: 1px solid var(--line); border-left: 3px 
 .corp-value h3 { margin-bottom: .8rem; }
 .corp-value h3::before { content: ""; display: block; width: 28px; height: 3px; border-radius: 2px; background: #6b1568; margin-bottom: .9rem; }
 .corp-value p { font-size: 1rem; line-height: 1.65; }
-/* The pull-quote keeps the shared house .pull treatment (gold left border, no box); extra top margin gives it breathing room below the second card row. */
-.corp-values .pull { margin-top: 3rem; }
 @media (max-width: 760px) {
   .corp-values-grid { grid-template-columns: 1fr; }
   .corp-values-grid .corp-card:nth-child(1), .corp-values-grid .corp-card:nth-child(2),
