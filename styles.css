@@ -408,7 +408,7 @@ p { margin: 0 0 1.1em; }
 /* ---------- Brand assets ---------- */
 .brand { display: inline-flex; align-items: center; line-height: 0; }
 .brand img { height: 34px; width: auto; }
-.site-footer .brand img { height: 92px; }
+.site-footer .brand img { height: 104px; }
 .orb-icon { position: absolute; inset: 30%; width: 40%; height: 40%; z-index: 2; filter: drop-shadow(0 0 18px rgba(180,144,0,.35)) drop-shadow(0 0 40px rgba(217,169,214,.35)); animation: icon-turn 60s linear infinite; }
 @keyframes icon-turn { to { transform: rotate(360deg); } }
 .orb-core { opacity: .55; }
@@ -844,10 +844,10 @@ p.contact-success[hidden] { display: none; }
 .footer-links ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem 1.5rem; }
 .footer-legal-nav ul { gap: .4rem 1.2rem; }
 .footer-legal-nav a { font-size: .82rem; opacity: .82; }
-.footer-collab { justify-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: .55rem; }
+.footer-collab { justify-self: end; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .55rem; }
 .collab-label { margin: 0; font-family: var(--font-label); font-weight: 600; font-size: .72rem; line-height: 1; text-transform: uppercase; letter-spacing: .08em; color: #5d5960; }
 .collab-link { display: inline-flex; line-height: 0; }
-.collab-badge { height: 110px; width: auto; opacity: .78; mix-blend-mode: multiply; transition: opacity .4s var(--ease); }
+.collab-badge { height: 124px; width: auto; opacity: .78; mix-blend-mode: multiply; transition: opacity .4s var(--ease); }
 .collab-link:hover .collab-badge, .collab-link:focus-visible .collab-badge { opacity: 1; }
 .footer-bottom { padding-top: 2rem; border-top: 1px solid rgba(93,89,96,.18); display: grid; gap: .85rem; text-align: center; }
 .footer-bottom p { margin: 0; font-size: .85rem; line-height: 1.65; }
@@ -855,8 +855,8 @@ p.contact-success[hidden] { display: none; }
 @media (max-width: 1100px) {
   .footer-top { gap: 1.4rem; }
   .footer-links ul { column-gap: 1.1rem; }
-  .site-footer .brand img { height: 76px; }
-  .collab-badge { height: 96px; }
+  .site-footer .brand img { height: 84px; }
+  .collab-badge { height: 104px; }
 }
 @media (max-width: 960px) {
   .footer-top { display: flex; flex-direction: column; align-items: center; gap: 1.8rem; margin-bottom: 2rem; }
