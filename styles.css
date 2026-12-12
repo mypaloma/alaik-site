@@ -779,7 +779,7 @@ p.contact-success[hidden] { display: none; }
 @media (max-width: 960px) { .cost-grid.two { grid-template-columns: 1fr; } }
 
 /* ===== Contribute spark divider + entity headers (12 Dec 2026) =====
-   A faint gold track spanning the full page width between the opening and
+   A faint gold track spanning the content column between the opening and
    Contributions, with a gentle gold shooting-star streak gliding left to right
    on a slow cycle, bright head leading on the right and a fading tail to the
    left. Pure CSS, transform only, clipped by overflow:hidden so it can never
@@ -789,9 +789,9 @@ p.contact-success[hidden] { display: none; }
    Entity lines tuck a small legal-entity label under each section eyebrow. */
 .star-divider {
   position: relative;
-  width: 100%;
+  width: min(680px, 92vw);
   height: 24px;
-  margin: 0;
+  margin: 0 auto;
   overflow: hidden;
   pointer-events: none;
 }
