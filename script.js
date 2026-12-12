@@ -19,6 +19,14 @@
       toggle.setAttribute("aria-expanded", String(!open));
       links.classList.toggle("open", !open);
     });
+    /* Escape closes the disclosure and returns focus to the toggle (keyboard operability). */
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        toggle.setAttribute("aria-expanded", "false");
+        links.classList.remove("open");
+        toggle.focus();
+      }
+    });
   }
 
   /* ---------- Reveal on scroll ---------- */
@@ -119,7 +127,10 @@
         var gone = r.bottom < -80 || r.top > vh + 80;
         var vc = (Math.max(r.top, 0) + Math.min(r.bottom, vh)) / 2;
         var v = (vc - vh / 2) / vh;
-        var w = gone ? 1 : Math.max(0, Math.min(1, (Math.abs(v) - .24) / .4));
+        /* Keyboard focus is never faded: a section holding the focused element stays settled
+           so the focus indicator and the focused content are always fully visible. */
+        var hasFocus = sec.contains(document.activeElement);
+        var w = hasFocus ? 0 : (gone ? 1 : Math.max(0, Math.min(1, (Math.abs(v) - .24) / .4)));
         w = w * w * (3 - 2 * w);
         if (box) {
           if (sec.classList.contains("video")) {
@@ -142,6 +153,18 @@
     window.addEventListener("resize", scQueue);
     scUpdate();
   }
+
+  /* ---------- Keyboard focus visibility ----------
+     Focus must never land on invisible content: reveal the focused element's .reveal
+     ancestors immediately, and re-run the scroll effect so the section holding focus
+     settles (see hasFocus in scUpdate). The synthetic scroll event also keeps the
+     header state in sync. Under reduced motion everything is already visible. */
+  document.addEventListener("focusin", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    for (var r = t.closest(".reveal"); r; r = r.parentElement ? r.parentElement.closest(".reveal") : null) r.classList.add("is-visible");
+    window.dispatchEvent(new Event("scroll"));
+  });
 
   /* ---------- Hero: a quiet field of connected points ---------- */
   var canvas = document.querySelector(".hero-field");
@@ -326,6 +349,9 @@
     ];
     var aEdges = [[0, 1], [0, 2], [0, 3], [1, 3], [1, 4], [1, 5], [0, 8], [0, 7], [1, 6], [3, 4], [7, 2], [5, 6]];
     var agE = document.createElementNS(ANS, "g"), agP = document.createElementNS(ANS, "g"), agN = document.createElementNS(ANS, "g");
+    /* The graph is an exposed, labelled group (house hood-graph pattern): edges and pulses
+       are decorative; the two founder links keep their accessible names and keyboard focus. */
+    agE.setAttribute("aria-hidden", "true"); agP.setAttribute("aria-hidden", "true");
     var FOUNDER_R = 26;   /* founder spheres are much bigger than the 7.5 satellites so the hover photos read as faces */
     var agDefs = document.createElementNS(ANS, "defs");
     [["ag-sphere", "#e9c6e6", "#8e2b8a", "#3d0b3b"], ["ag-sphere-lit", "#fff3c4", "#d9b320", "#7a6100"]].forEach(function (g) {
@@ -355,11 +381,11 @@
         var clip = document.createElementNS(ANS, "clipPath"); clip.setAttribute("id", "ag-clip-" + slug);
         var cc = document.createElementNS(ANS, "circle"); cc.setAttribute("cx", n.x); cc.setAttribute("cy", n.y); cc.setAttribute("r", FOUNDER_R); clip.appendChild(cc); agDefs.appendChild(clip);
         var link = document.createElementNS(ANS, "a"); link.setAttribute("href", "about.html#" + slug); link.setAttribute("aria-label", n.founder + " - read about the founders"); link.setAttribute("class", "founder-link"); link.setAttribute("data-founder", slug);
-        var halo = document.createElementNS(ANS, "circle"); halo.setAttribute("cx", n.x); halo.setAttribute("cy", n.y); halo.setAttribute("r", FOUNDER_R * 2); halo.setAttribute("class", "halo"); link.appendChild(halo);
+        var halo = document.createElementNS(ANS, "circle"); halo.setAttribute("cx", n.x); halo.setAttribute("cy", n.y); halo.setAttribute("r", FOUNDER_R * 2); halo.setAttribute("class", "halo"); halo.setAttribute("aria-hidden", "true"); link.appendChild(halo);
         link.appendChild(c);
         /* the photo lives in its own group so the bloom animation scales photo and clip
            together: it grows out of the sphere centre and collapses back into it */
-        var photo = document.createElementNS(ANS, "g"); photo.setAttribute("class", "photo");
+        var photo = document.createElementNS(ANS, "g"); photo.setAttribute("class", "photo"); photo.setAttribute("aria-hidden", "true");
         var img = document.createElementNS(ANS, "image"); img.setAttribute("href", "assets/founder-" + slug + ".jpg");
         img.setAttribute("x", n.x - FOUNDER_R); img.setAttribute("y", n.y - FOUNDER_R); img.setAttribute("width", FOUNDER_R * 2); img.setAttribute("height", FOUNDER_R * 2);
         img.setAttribute("preserveAspectRatio", "xMidYMid slice"); img.setAttribute("clip-path", "url(#ag-clip-" + slug + ")");
@@ -369,7 +395,7 @@
         var t = document.createElementNS(ANS, "text"); t.setAttribute("x", n.x); t.setAttribute("y", n.y + FOUNDER_R + 18); t.setAttribute("text-anchor", "middle"); t.setAttribute("class", "label"); t.setAttribute("data-founder", slug);
         t.textContent = n.founder; link.appendChild(t);
         agN.appendChild(link);
-      } else { agN.appendChild(c); }
+      } else { c.setAttribute("aria-hidden", "true"); agN.appendChild(c); }
       return c;
     });
     /* Hovering the founders' names in the About paragraph plays the same node hover
@@ -724,7 +750,7 @@
         if (lit > .3) { sg.addColorStop(0, "#fff3c4"); sg.addColorStop(.35, "#d9b320"); sg.addColorStop(1, "#7a6100"); }
         else { sg.addColorStop(0, "#e9c6e6"); sg.addColorStop(.35, "#8e2b8a"); sg.addColorStop(1, "#3d0b3b"); }
         mx.fillStyle = sg; mx.beginPath(); mx.arc(n.px, n.py, r, 0, Math.PI * 2); mx.fill();
-        if (n.label > .01) { mx.textAlign = "center"; mx.textBaseline = "top"; mx.fillStyle = "rgba(180,144,0," + n.label.toFixed(3) + ")"; mx.fillText(n.w, n.px, n.py + r + 5); }
+        if (n.label > .01) { mx.textAlign = "center"; mx.textBaseline = "top"; mx.fillStyle = "rgba(133,105,0," + n.label.toFixed(3) + ")"; mx.fillText(n.w, n.px, n.py + r + 5); }
       });
     }
     function loop(now) {
