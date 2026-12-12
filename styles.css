@@ -876,3 +876,46 @@ p.contact-success[hidden] { display: none; }
 .legal-doc ol.alpha > li { counter-increment: legal-alpha; position: relative; padding-left: 2.4em; }
 .legal-doc ol.alpha > li::before { content: "(" counter(legal-alpha, lower-alpha) ")"; position: absolute; left: 0; color: #5d5960; font-weight: 600; }
 .legal-entity { margin-top: 2.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: .85rem; }
+
+/* ---------- Mozilla incubator note page (12 Dec 2026): dedicated reviewer page, not in nav ----------
+   Reuses the house .page-open opening, .star-divider, .btn and footer v2. The film frame is a
+   graceful 16:9 placeholder until the 2-minute overview is uploaded: swap the .mozilla-frame
+   block for the embed and keep the frame sizing. All selectors scoped .mozilla-* so nothing
+   here touches another page. Static styling only; reveals ride the house reduced-motion reset. */
+.mozilla-open { padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+.mozilla-note { padding-top: clamp(2.5rem, 6vw, 4.5rem); padding-bottom: clamp(2.5rem, 6vw, 4rem); }
+.mozilla-note p { color: #5d5960; font-size: 1.05rem; line-height: 1.75; margin: 0 0 1.3rem; }
+.mozilla-note p:last-of-type { margin-bottom: 0; }
+.mozilla-film { padding-top: 0; padding-bottom: clamp(3rem, 7vw, 5rem); }
+.mozilla-frame {
+  position: relative; width: 100%; max-width: 880px; margin: 0 auto;
+  aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden;
+  border: 1px solid rgba(107,21,104,.18);
+  background:
+    radial-gradient(70% 90% at 50% 0%, rgba(217,169,214,.16), transparent 70%),
+    linear-gradient(150deg, #ffffff 0%, #f6f2f6 55%, #f2eee6 100%);
+  box-shadow: 0 24px 60px -30px rgba(107,21,104,.35);
+  display: grid; place-items: center;
+}
+.mozilla-frame::after {
+  content: ""; position: absolute; inset: 10px; border-radius: 8px;
+  border: 1px solid rgba(180,144,0,.2); pointer-events: none;
+}
+.mozilla-frame-inner { position: relative; display: grid; justify-items: center; gap: 1.1rem; padding: 1.5rem; text-align: center; }
+.mozilla-glyph { display: inline-flex; line-height: 0; }
+.mozilla-video-note {
+  margin: 0; font-family: var(--font-label); font-weight: 600; font-size: .8rem;
+  line-height: 1.4; text-transform: uppercase; letter-spacing: .1em; color: #5d5960;
+}
+.mozilla-connect { padding-top: clamp(2rem, 5vw, 3.5rem); }
+.mozilla-connect .cta-row { justify-content: center; }
+.mozilla-signoff {
+  margin: 2.4rem auto 0; max-width: 34em;
+  font-family: var(--font-display); font-style: italic; font-weight: 500;
+  font-size: 1.05rem; line-height: 1.6; color: #292929;
+}
+@media (max-width: 560px) {
+  .mozilla-glyph svg { width: 48px; height: 48px; }
+  .mozilla-frame-inner { gap: .9rem; padding: 1.2rem; }
+  .mozilla-video-note { font-size: .72rem; letter-spacing: .08em; }
+}
