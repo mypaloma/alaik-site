@@ -839,3 +839,28 @@ p.contact-success[hidden] { display: none; }
   color: var(--text-soft);
   margin: -.7rem 0 1.3rem;
 }
+
+/* ---------- Footer: brand left, JCU collaboration badge right, legal links (12 Dec 2026) ---------- */
+.footer-top { display: flex; justify-content: space-between; align-items: center; gap: 2rem; margin-bottom: 2.6rem; }
+.footer-collab { display: flex; flex-direction: column; align-items: flex-end; gap: .55rem; }
+.collab-label { margin: 0; font-family: var(--font-label); font-weight: 600; font-size: .72rem; line-height: 1; text-transform: uppercase; letter-spacing: .08em; color: #5d5960; }
+.collab-badge { height: 84px; width: auto; opacity: .78; mix-blend-mode: multiply; }
+@media (max-width: 960px) {
+  .footer-top { flex-direction: column; align-items: flex-start; gap: 1.6rem; margin-bottom: 2.2rem; }
+  .footer-collab { align-items: flex-start; }
+  .collab-badge { height: 76px; }
+}
+
+/* ---------- Legal pages: Terms of Use, Privacy Policy, Collection Notice (12 Dec 2026) ---------- */
+.legal-open { padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+.legal-open h1 { font-size: clamp(1.6rem, 3.2vw, 34px); }
+.legal-doc { padding-top: 0; }
+.legal-doc h2 { font-size: clamp(1.3rem, 2.4vw, 1.65rem); margin: 2.4rem 0 .9rem; }
+.legal-doc p { color: #5d5960; margin: 0 0 1.1rem; }
+.legal-doc strong { color: #292929; }
+.legal-doc ul, .legal-doc ol { margin: 0 0 1.2rem; padding-left: 1.5em; color: #5d5960; }
+.legal-doc li { margin-bottom: .5rem; }
+.legal-doc ol.alpha { list-style: none; counter-reset: legal-alpha; padding-left: 0; }
+.legal-doc ol.alpha > li { counter-increment: legal-alpha; position: relative; padding-left: 2.4em; }
+.legal-doc ol.alpha > li::before { content: "(" counter(legal-alpha, lower-alpha) ")"; position: absolute; left: 0; color: #5d5960; font-weight: 600; }
+.legal-entity { margin-top: 2.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: .85rem; }
