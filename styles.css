@@ -347,16 +347,6 @@ p { margin: 0 0 1.1em; }
 .growth span:nth-child(4) { width: 10px; background: var(--jade); border: 0; box-shadow: 0 0 calc(var(--g, 0) * 40px) rgba(107,21,104,.8); }
 
 /* ---------- Join form ---------- */
-.join-form { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
-.join-form input {
-  flex: 1 1 280px; max-width: 380px; padding: .95em 1.3em; border-radius: 999px; font: inherit; font-size: .98rem;
-  border: 1px solid rgba(217,169,214,.3); background: rgba(255,255,255,.05); color: var(--on-dark);
-  transition: border-color .5s var(--ease), background .5s var(--ease);
-}
-.join-form input::placeholder { color: var(--on-dark-soft); }
-.join-form input:focus { outline: none; border-color: var(--jade); background: rgba(255,255,255,.09); }
-.form-note { margin-top: 1rem; min-height: 1.6em; font-size: .95rem; }
-
 /* ---------- Footer ---------- */
 .site-footer { background: var(--ink); color: var(--on-dark-soft); padding: 4rem 0 3rem; border-top: 1px solid rgba(217,169,214,.08); }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
@@ -474,9 +464,6 @@ body { background: var(--page); color: #292929; }
 .img-slot, .costs .img-slot { background: radial-gradient(60% 60% at 30% 30%, rgba(107,21,104,.07), transparent 70%), linear-gradient(135deg, #f4f2f4, #ece8ec); border-color: rgba(107,21,104,.22); }
 .img-slot figcaption, .costs .img-slot figcaption { background: rgba(255,255,255,.86); color: #5d5960; }
 .img-slot figcaption strong, .costs .img-slot figcaption strong { color: #6b1568; }
-.join-form input { background: #fff; border-color: rgba(41,41,41,.55); color: #292929; }
-.join-form input::placeholder { color: #5d5960; }
-.join-form input:focus { border-color: #6b1568; background: #fff; }
 .site-footer { background: var(--tint-1); color: #5d5960; border-top: 1px solid var(--line); }
 .site-footer a:hover { color: #6b1568; }
 .section > .container, .section > .container.narrow { position: relative; z-index: 1; }
@@ -740,24 +727,28 @@ p.corp-stat { background: #fff; border: 1px solid var(--line); border-left: 3px 
 
 /* ===== Contact page (11 Dec 2026): FormSubmit contact form + thank-you banner =====
    The form POSTs straight to FormSubmit and works without JS. script.js reveals the
-   banner on the ?sent=1 return redirect. Fields follow the light-theme join-form
-   treatment (white, soft ink border, purple focus) with a soft ring for keyboard users;
+   banner on the ?sent=1 return redirect. Fields use the house field treatment
+   (white, soft ink border, purple focus) with a soft ring for keyboard users;
    labels use the house label face, the banner the house display face with a gold edge.
    The _honey honeypot stays hidden and out of the tab order; FormSubmit drops any
-   submission that fills it. */
-.contact-form { display: grid; gap: 1.4rem; margin-top: 1.8rem; }
-.contact-form .form-field { display: grid; gap: .5rem; margin: 0; }
-.contact-form label { font-family: var(--font-label); font-weight: 600; font-size: .85rem; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; color: var(--jade-deep); }
-.contact-form input[type="text"], .contact-form input[type="email"], .contact-form textarea {
+   submission that fills it. The corporate service-provider form (.provider-form,
+   12 Dec 2026) reuses this same treatment and posts to FormSubmit (hq@alaik.ai). */
+.contact-form, .provider-form { display: grid; gap: 1.4rem; margin-top: 1.8rem; }
+.contact-form .form-field, .provider-form .form-field { display: grid; gap: .5rem; margin: 0; }
+.contact-form label, .provider-form label { font-family: var(--font-label); font-weight: 600; font-size: .85rem; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; color: var(--jade-deep); }
+.contact-form input[type="text"], .contact-form input[type="email"], .contact-form textarea,
+.provider-form input[type="text"], .provider-form input[type="email"], .provider-form textarea {
   width: 100%; padding: .95em 1.3em; border-radius: 14px; font: inherit; font-size: .98rem;
   border: 1px solid rgba(41,41,41,.55); background: #fff; color: #292929;
   transition: border-color .5s var(--ease), box-shadow .5s var(--ease);
 }
-.contact-form textarea { min-height: 9.5rem; resize: vertical; line-height: 1.6; }
-.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: #6b1568; box-shadow: 0 0 0 4px rgba(107,21,104,.1); }
-.contact-form input::placeholder, .contact-form textarea::placeholder { color: #5d5960; }
-.contact-form .btn { justify-self: start; margin-top: .2rem; }
-.contact-honey { display: none; }
+.contact-form textarea, .provider-form textarea { min-height: 9.5rem; resize: vertical; line-height: 1.6; }
+.contact-form input:focus, .contact-form textarea:focus,
+.provider-form input:focus, .provider-form textarea:focus { outline: none; border-color: #6b1568; box-shadow: 0 0 0 4px rgba(107,21,104,.1); }
+.contact-form input::placeholder, .contact-form textarea::placeholder,
+.provider-form input::placeholder, .provider-form textarea::placeholder { color: #5d5960; }
+.contact-form .btn, .provider-form .btn { justify-self: start; margin-top: .2rem; }
+.contact-honey, .provider-honey { display: none; }
 p.contact-success {
   margin: 1.8rem 0 0; padding: 1.3rem 1.6rem; border-radius: var(--radius);
   background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--gold);
@@ -919,3 +910,40 @@ p.contact-success[hidden] { display: none; }
   .mozilla-frame-inner { gap: .9rem; padding: 1.2rem; }
   .mozilla-video-note { font-size: .72rem; letter-spacing: .08em; }
 }
+
+/* ===== Sprite waitlist + service-provider form (12 Dec 2026): WAITLIST-WIRING =====
+   Sign-ups are open. index.html #join carries the official EmailOctopus embed, which
+   renders its own form, runs invisible reCAPTCHA and posts straight to the EmailOctopus
+   list. The id-scoped overrides below beat the provider's injected stylesheet and match
+   the retired .join-form look: white pill input, purple primary button, house faces.
+   The Express-consent line (.join-consent) states the periodical-updates purpose and the
+   unsubscribe right (Spam Act). The corporate .provider-form reuses the contact-form
+   treatment above. */
+#join .join-embed { margin-top: 2rem; }
+#join .join-embed .inline-container { max-width: 520px !important; margin: 0 auto; }
+#join .emailoctopus-form-wrapper { margin-top: 0; }
+#join .emailoctopus-form .main-form { align-items: center; gap: .8rem; }
+#join .emailoctopus-form .main-form .emailoctopus-form-row { flex: 1 1 280px; max-width: 380px; min-width: 0; margin: 0; }
+#join .emailoctopus-form .main-form .btn { flex: 0 0 auto; margin: 0; }
+#join .emailoctopus-form .form-control {
+  height: auto; padding: .95em 1.3em; border-radius: 999px; font: inherit; font-size: .98rem;
+  border: 1px solid rgba(41,41,41,.55); background: #fff; color: #292929;
+  transition: border-color .5s var(--ease), box-shadow .5s var(--ease);
+}
+#join .emailoctopus-form .form-control:focus { border-color: #6b1568; box-shadow: 0 0 0 4px rgba(107,21,104,.1); }
+#join .emailoctopus-form .form-control::placeholder { color: #5d5960; opacity: 1; }
+#join .emailoctopus-form .btn {
+  padding: .95em 1.6em; border-radius: 999px; font-family: var(--font-body); font-weight: 600; font-size: .95rem; line-height: 1.5;
+  background: var(--jade); border-color: var(--jade); color: #fff;
+  box-shadow: 0 10px 30px -12px rgba(107,21,104,.7);
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease), background .5s var(--ease);
+}
+#join .emailoctopus-form .btn:hover:not(:disabled) { background: var(--jade); transform: translateY(-2px); box-shadow: 0 18px 40px -14px rgba(107,21,104,.85); }
+#join .emailoctopus-form .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+#join .emailoctopus-form .btn:disabled { opacity: .6; }
+#join .emailoctopus-success-message:not(:empty), #join .emailoctopus-error-message:not(:empty) { margin-top: 1rem; font-size: .95rem; line-height: 1.6; }
+#join .emailoctopus-success-message:not(:empty) { color: var(--jade-deep) !important; font-weight: 600; }
+#join .emailoctopus-error-message:not(:empty) { color: #9c2b2b !important; }
+#join .mastfoot { margin-top: 1.4rem; opacity: .8; }
+.join-consent { max-width: 52ch; margin: 1.4rem auto 0; font-size: .85rem; line-height: 1.6; }
+.provider-intro { margin-top: 2.2rem; }

@@ -189,6 +189,28 @@
             <a class="btn btn-primary" href="mailto:hq@alaik.ai">Become a certified ALA&iuml;K HQ Service Provider</a>
           </div>
           <p class="fine-print reveal" style="--d:.3s">Early adopter onboarding spots are strictly limited.</p>
+          <p class="provider-intro reveal" style="--d:.35s">You can also register your interest using the form below.</p>
+          <p class="contact-success" id="provider-success" role="status" hidden>Thank you for your interest. A member of the ALA&iuml;K HQ team will be in touch.</p>
+          <form class="provider-form reveal" style="--d:.4s" action="https://formsubmit.co/hq@alaik.ai" method="POST">
+            <input type="hidden" name="_subject" value="New service-provider interest from the ALA&iuml;K website">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="https://mypaloma.github.io/alaik-site/corporate.html?sent=1">
+            <p class="provider-honey" aria-hidden="true"><label for="provider-honey">Leave this field empty</label><input type="text" id="provider-honey" name="_honey" tabindex="-1" autocomplete="off"></p>
+            <p class="form-field">
+              <label for="provider-name">Name</label>
+              <input type="text" id="provider-name" name="name" required autocomplete="name">
+            </p>
+            <p class="form-field">
+              <label for="provider-org">Organisation</label>
+              <input type="text" id="provider-org" name="organisation" required autocomplete="organization">
+            </p>
+            <p class="form-field">
+              <label for="provider-email">Email</label>
+              <input type="email" id="provider-email" name="email" required autocomplete="email">
+            </p>
+            <button type="submit" class="btn btn-primary">Register interest</button>
+          </form>
         </div>
       </div>
     </section>

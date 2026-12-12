@@ -537,21 +537,10 @@
     window.addEventListener("scroll", grow, { passive: true }); grow();
   }
 
-  /* ---------- Join form (honest until a mailing list is connected) ---------- */
-  var form = document.querySelector(".join-form");
-  if (form) {
-    var note = document.querySelector(".form-note");
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var email = form.querySelector("input[type=email]");
-      if (!email.value || !email.checkValidity()) { note.textContent = "Please enter a valid email address."; email.focus(); return; }
-      var endpoint = form.getAttribute("data-endpoint");
-      if (!endpoint) { note.textContent = "Sign-ups open soon. Thank you for wanting to be part of it."; return; }
-      fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: email.value }) })
-        .then(function (r) { note.textContent = r.ok ? "You're on the list. We'll be in touch." : "Something went wrong. Please try again."; if (r.ok) form.reset(); })
-        .catch(function () { note.textContent = "Something went wrong. Please try again."; });
-    });
-  }
+  /* ---------- Join form: now the EmailOctopus embed (index.html #join) ----------
+     Sign-ups are open. The official EmailOctopus embed renders the form, runs
+     invisible reCAPTCHA and posts to the EmailOctopus list itself, so no submit
+     handler is needed here. The old data-endpoint fallback is retired. */
 
 
   /* ---------- Contact form: thank-you banner on the FormSubmit return ----------
@@ -570,6 +559,24 @@
       contactParams.delete("sent");
       var contactQs = contactParams.toString();
       window.history.replaceState(null, "", window.location.pathname + (contactQs ? "?" + contactQs : "") + window.location.hash);
+    }
+  }
+
+  /* ---------- Service-provider form (corporate): thank-you banner on the FormSubmit return ----------
+     Same pattern as the contact form: the provider form POSTs to FormSubmit (hq@alaik.ai)
+     without JS, then FormSubmit redirects back to corporate.html?sent=1. */
+  var providerForm = document.querySelector(".provider-form");
+  if (providerForm) {
+    var providerParams = new URLSearchParams(window.location.search);
+    if (providerParams.get("sent") === "1") {
+      var providerBanner = document.getElementById("provider-success");
+      if (providerBanner) {
+        providerBanner.hidden = false;
+        providerBanner.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+      }
+      providerParams.delete("sent");
+      var providerQs = providerParams.toString();
+      window.history.replaceState(null, "", window.location.pathname + (providerQs ? "?" + providerQs : "") + window.location.hash);
     }
   }
 

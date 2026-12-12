@@ -261,13 +261,13 @@
         <p class="eyebrow reveal">Where we are</p>
         <h2 id="join-title" class="reveal" data-say>The first Sprites are growing up now.</h2>
         <p class="reveal" style="--d:.1s" data-say>We're building the first Sprites. Join the list to follow along, and be among the first to raise one of your own.</p>
-        <!-- Connect data-endpoint to your mailing-list provider before launch. Until then the form says sign-ups open soon. -->
-        <form class="join-form reveal" style="--d:.2s" data-endpoint="" novalidate>
-          <label class="sr-only" for="join-email">Email address</label>
-          <input id="join-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-          <button class="btn btn-primary" type="submit">Join the list</button>
-        </form>
-        <p class="form-note" aria-live="polite"></p>
+        <!-- Sprite waitlist: sign-ups are open. The official EmailOctopus embed renders its
+             own form, runs invisible reCAPTCHA and posts straight to the EmailOctopus list.
+             styles.css restyles the rendered form to the house join treatment. -->
+        <div class="join-embed reveal" style="--d:.2s">
+          <script async src="https://eocampaign1.com/form/58e691b2-f5e8-11f1-890b-d904ca58c862.js" data-form="58e691b2-f5e8-11f1-890b-d904ca58c862"></script>
+        </div>
+        <p class="join-consent reveal" style="--d:.3s">By joining the list, you consent to receive periodical updates from ALA&iuml;K about Sprite news and the launch. You can unsubscribe at any time using the link in any email.</p>
       </div>
     </section>
 
