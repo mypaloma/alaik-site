@@ -543,6 +543,23 @@
      handler is needed here. The old data-endpoint fallback is retired. */
 
 
+  /* ---------- FormSubmit return target: derived at runtime, never hardcoded ----------
+     Andrew's design ruling (13 Dec 2026): the same bytes must work unchanged on
+     staging (GitHub Pages) and production (alaik.ai). On load, point every
+     FormSubmit form's _next at the page that served it, so the ?sent=1 thank-you
+     banner returns to the current host. With JS off, _next stays empty and
+     FormSubmit shows its own thank-you page; the submission still delivers. */
+  document.querySelectorAll('form[action^="https://formsubmit.co/"]').forEach(function (f) {
+    var next = f.querySelector('input[name="_next"]');
+    if (!next) {
+      next = document.createElement("input");
+      next.type = "hidden";
+      next.name = "_next";
+      f.appendChild(next);
+    }
+    next.value = window.location.origin + window.location.pathname + "?sent=1";
+  });
+
   /* ---------- Contact form: thank-you banner on the FormSubmit return ----------
      The form POSTs to FormSubmit without JS. After delivery, FormSubmit redirects back
      to contact.html?sent=1: reveal the banner near the form, bring it into view, and
@@ -562,9 +579,9 @@
     }
   }
 
-  /* ---------- Service-provider form (corporate): thank-you banner on the FormSubmit return ----------
+  /* ---------- Service-provider form (service-providers.html): thank-you banner on the FormSubmit return ----------
      Same pattern as the contact form: the provider form POSTs to FormSubmit (hq@alaik.ai)
-     without JS, then FormSubmit redirects back to corporate.html?sent=1. */
+     without JS, then FormSubmit redirects back to service-providers.html?sent=1. */
   var providerForm = document.querySelector(".provider-form");
   if (providerForm) {
     var providerParams = new URLSearchParams(window.location.search);
