@@ -967,3 +967,4 @@ p.contact-success[hidden] { display: none; }
    scoped to these two forms; no change to fields, button or reveal behaviour. */
 .contact-form .fine-print, .provider-form .fine-print { margin-top: -.8rem; }
 .provider-form .fine-print + .fine-print { margin-top: -1.6rem; }
+.footer-cookie { font-size: .85rem; opacity: .8; }
