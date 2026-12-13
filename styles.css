@@ -960,3 +960,10 @@ p.contact-success[hidden] { display: none; }
    Lede + all other .reveal stay 1.1s; delay var(--d) + easing unchanged.
    Reduced motion unaffected: the global !important transition-duration reset still wins. */
 .js .hero h1.reveal { transition-duration: 2s; }
+
+/* Point-of-collection consent + legal links (EOI-CONSENT): house .fine-print under the
+   EOI and contact submit buttons. Both forms are a 1.4rem grid, so pull the fine print
+   up to hug the button and let the two EOI lines read as one legal note. Append-only,
+   scoped to these two forms; no change to fields, button or reveal behaviour. */
+.contact-form .fine-print, .provider-form .fine-print { margin-top: -.8rem; }
+.provider-form .fine-print + .fine-print { margin-top: -1.6rem; }
