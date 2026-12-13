@@ -955,3 +955,8 @@ p.contact-success[hidden] { display: none; }
 #join .mastfoot { margin-top: 1.4rem; opacity: .8; }
 .join-consent { max-width: 52ch; margin: 1.4rem auto 0; font-size: .85rem; line-height: 1.6; }
 .provider-intro { margin-top: 2.2rem; }
+
+/* Hero title accent (LEGAL-EDIT, Regi approved 13 Dec 11:20): slower reveal for the hero H1 only.
+   Lede + all other .reveal stay 1.1s; delay var(--d) + easing unchanged.
+   Reduced motion unaffected: the global !important transition-duration reset still wins. */
+.js .hero h1.reveal { transition-duration: 2s; }
