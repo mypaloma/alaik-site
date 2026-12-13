@@ -873,7 +873,7 @@ p.contact-success[hidden] { display: none; }
 .legal-doc li { margin-bottom: .5rem; }
 .legal-doc ol.alpha { list-style: none; counter-reset: legal-alpha; padding-left: 0; }
 .legal-doc ol.alpha > li { counter-increment: legal-alpha; position: relative; padding-left: 2.4em; }
-.legal-doc ol.alpha > li::before { content: "(" counter(legal-alpha, lower-alpha) ")"; position: absolute; left: 0; color: #5d5960; font-weight: 600; }
+.legal-doc ol.alpha > li::before { content: "(" counter(legal-alpha, lower-alpha) ")"; position: absolute; left: 0; color: #5d5960; font-weight: 600; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; }
 .legal-entity { margin-top: 2.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: .85rem; }
 
 /* ---------- Mozilla incubator note page (12 Dec 2026): dedicated reviewer page, not in nav ----------
