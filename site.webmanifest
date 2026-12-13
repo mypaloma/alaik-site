@@ -1,0 +1,14 @@
+{
+  "name": "ALAïK",
+  "short_name": "ALAïK",
+  "description": "Sprites, the AI that grows up with you.",
+  "icons": [
+    { "src": "assets/favicon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/favicon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
+  "theme_color": "#6b1568",
+  "background_color": "#f9f9f9",
+  "display": "browser",
+  "start_url": "./index.html",
+  "scope": "./"
+}
