@@ -176,6 +176,8 @@ p { margin: 0 0 1.1em; }
 .hood-cta .cta-row { justify-content: flex-start; }
 /* About (11 Dec 2026): centre the closing Be part of the story. button row, scoped to about-cta only. */
 .about-cta .cta-row { justify-content: center; }
+/* Contact (13 Dec 2026): centre the Service Provider EOI + Investor EOI button row under the contact form, scoped to touch-write only. margin-top gives house row separation: the preceding .split-text div carries no bottom margin (unlike the p-led cta-rows elsewhere). */
+.touch-write .cta-row { justify-content: center; margin-top: 2.2rem; }
 .hero .btn-ghost { color: var(--on-dark); }
 
 .jade-presence { position: relative; display: grid; place-items: center; aspect-ratio: 1; }
@@ -623,6 +625,12 @@ body { background: var(--page); color: #292929; }
 .morals-subtitle em { font-style: italic; font-weight: 600; color: #292929; }
 /* Anchor targets must clear the fixed header after a jump (mobile header 83px vs section padding 80px clipped the eyebrow). Applies to every id'd section anchor, incl. index #join. */
 section[id] { scroll-margin-top: 6rem; }
+/* Contact EOI buttons (13 Dec 2026): corporate #provider-eoi is a paragraph anchor inside corp-how, not an id'd section, so it needs the same fixed-header clearance (house .founder-col precedent). */
+#provider-eoi { scroll-margin-top: 6rem; }
+/* Motion-mode fragment jumps are computed from the anchor's pre-reveal box (house .reveal 26px translate + container drift), resting the settled intro ~24px above the margin, under the fixed header. Compensate the 26px under no-preference only: verified landings 98/110/98/99px at 1440/390/768/1024, all clear of the header; reduced motion keeps the exact house 96px. */
+@media (prefers-reduced-motion: no-preference) {
+  #provider-eoi { scroll-margin-top: calc(6rem + 26px); }
+}
 
 /* ===== Corporate Solutions rework (11 Dec 2026): two-entity structure, continual-learning difference,
    staggered value cards, service-provider diagram, two-track licence. Corporate-only classes; the
