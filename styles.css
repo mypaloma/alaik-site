@@ -959,7 +959,7 @@ p.contact-success[hidden] { display: none; }
 /* Hero title accent (LEGAL-EDIT, Regi approved 13 Dec 11:20): slower reveal for the hero H1 only.
    Lede + all other .reveal stay 1.1s; delay var(--d) + easing unchanged.
    Reduced motion unaffected: the global !important transition-duration reset still wins. */
-.js .hero h1.reveal { transition-duration: 3s; }
+.js .hero h1.reveal { transition-duration: 4.5s; }
 
 /* Point-of-collection consent + legal links (EOI-CONSENT): house .fine-print under the
    EOI and contact submit buttons. Both forms are a 1.4rem grid, so pull the fine print
